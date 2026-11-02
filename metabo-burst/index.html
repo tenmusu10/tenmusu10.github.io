@@ -1529,7 +1529,7 @@ Object.assign(EN, {
   '跳ね返して当てろ！': 'Bounce it off!',
   '顔面チャンス！': 'FACE CHANCE!',
   /* ---------- ボスの吹き出し・ヒック・資料バラバラ ---------- */
-  'ヒック': 'Hic!',
+  'ヒック': 'Hic!', 'Zが抜けた！': 'Z WORE OFF!',
   '資料バラバラ!!': 'REPORT SHREDDED!!',
   '甘い！': 'Too slow!', '効かんな': 'Didn\'t feel it.', '定時？知らんな': 'Clock out? Never heard of it.', 'ま、待て…': 'W-wait...', 'わしの計画が！': 'My business plan!',
   'はい…はい…': 'Yes... yes...', 'え、納期？': 'Wait, the deadline?', '今から行きます': 'On my way now.', 'じゃ、それで': 'Okay, go with that.', '…話が違う': '...That\'s not the deal.', '反射!?': 'A ricochet!?',
@@ -3731,14 +3731,14 @@ function zBottle(c) {
 }
 // 5面の巨大社長：社長を1.5倍に描き、Zの光と怒りマーク、湯気を重ねる
 function drawKyoshacho(c, b) {
-  const s = BOSSES.kyoshacho.scale, hurt = b.hurt > 0 || b.state === 'ko';
-  drawGlow(c, 0, -30, 150, '255,210,60', hurt ? 0.25 : 0.4 + 0.1 * Math.sin(G.t * 6));
+  const s = b.def.scale || BOSSES.kyoshacho.scale, hurt = b.hurt > 0 || b.state === 'ko', z = (s - 1) / (BOSSES.kyoshacho.scale - 1), k = s / BOSSES.kyoshacho.scale; // z：残っているZの量（縮むほど光が弱まる）
+  if (z > 0.02) drawGlow(c, 0, -30 * k, 150 * k, '255,210,60', (hurt ? 0.25 : 0.4 + 0.1 * Math.sin(G.t * 6)) * (0.3 + 0.7 * z));
   c.save(); c.scale(s, s); drawShacho(c, b);
   c.strokeStyle = COL.hanko; c.lineWidth = 2.4; const ax = 17, ay = -70;
   for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { c.beginPath(); c.moveTo(ax + dx * 1.5, ay + dy * 5); c.quadraticCurveTo(ax + dx * 1.5, ay + dy * 1.5, ax + dx * 5, ay + dy * 1.5); c.stroke(); }
   c.restore();
-  if (!hurt) { c.fillStyle = 'rgba(255,255,255,.55)'; for (let k = 0; k < 2; k++) { const u = (G.t * 0.8 + k * 0.5) % 1; circ(c, (k ? 1 : -1) * (30 + u * 10), -130 - u * 40, 6 + u * 6); c.fill(); } } // 頭から湯気
-  for (let k = 0; k < 3; k++) { c.save(); c.translate(-128 + k * 14, 96 - k * 3); c.rotate(-0.4 + k * 0.5); zBottle(c); c.restore(); } // 足もとに飲み干した瓶
+  if (!hurt) { c.fillStyle = 'rgba(255,255,255,.55)'; for (let i = 0; i < 2; i++) { const u = (G.t * 0.8 + i * 0.5) % 1; circ(c, (i ? 1 : -1) * (30 + u * 10) * k, -130 * k - u * 40, 6 + u * 6); c.fill(); } } // 頭から湯気
+  for (let i = 0; i < 3; i++) { c.save(); c.translate((-128 + i * 14) * k, (96 - i * 3) * k); c.rotate(-0.4 + i * 0.5); zBottle(c); c.restore(); } // 足もとに飲み干した瓶
 }
 const BOSS_DRAW = { shacho: drawShacho, client: drawClient, senmu: drawSenmu, yakushiji: drawYakushiji, kyoshacho: drawKyoshacho };
 </script>
@@ -4160,7 +4160,7 @@ function startBoss() {
   G.bossPhase = true; G.queue = [];
   for (const e of G.ents) if (e.type !== 'item') { e.dead = true; if (e.harm || e.solid || e.shot) { burst(e.x, e.y, 8); sparks(e.x, e.y, 6); } }
   G.flash = 0.4; G.flashCol = '#f4d64e'; G.banner = null;
-  G.boss = { kind: key, def, x: W / 2, y: -170, ty: def.ty || 205, hp: Math.round(def.hp * D().bossHP), maxHp: Math.round(def.hp * D().bossHP), t: 0, state: 'warn', warnT: 2.6, atkT: 1.8, atk: 0, guard: 1, openT: 0, hurt: 0, cast: 0, dash: null, rot: 0, ko: 0, wasOpen: false, miss0: G.stats.miss || 0 };
+  G.boss = { kind: key, def: Object.assign({}, def), x: W / 2, y: -170, ty: def.ty || 205, hp: Math.round(def.hp * D().bossHP), maxHp: Math.round(def.hp * D().bossHP), t: 0, state: 'warn', warnT: 2.6, atkT: 1.8, atk: 0, guard: 1, openT: 0, hurt: 0, cast: 0, dash: null, rot: 0, ko: 0, wasOpen: false, miss0: G.stats.miss || 0 };
   sfx('siren'); Haptic.tap('warn'); G.itemT = 5;
 }
 // 初めて見せるギミックを持つ技。tipsは弾を撃つ前、画面が空いたときに出す
@@ -4280,6 +4280,7 @@ function bossUpdate(dt) {
     if (!b.order && !b.dash && nx && b.hp > 0 && b.hp <= nx.at * b.maxHp + 0.01) declareOrder(b, nx);
     const wr = bossWear(b); b.wearT = (b.wearT || 0) + dt;
     if (b.kind === 'senmu') hiccup(b, dt);
+    if (b.kind === 'kyoshacho') zShrink(b, dt);
     const inj = b.desp && b.desp.inject > b.desp.t, spd = despSpd(b); // 薬師寺の注射の間は手を止める
     if (wr !== (b.wear || 0)) { b.wear = wr; b.wearT = 0; if (wr === 2) bossSay(b, 'low', true); const fx = b.x, fy = b.y + b.def.faceY; sparks(fx, fy, 14, '#fff'); burst(fx, fy, 6, '#e9e4d4'); } // 体力の段階が変わった瞬間：見た目が一段崩れる
     if (!b.desp && b.hp > 0 && b.hp <= b.maxHp * DESP_AT + 0.01) startDesp(b); // 段階2の「low」の台詞より後に（覚醒の台詞を上書きしない）
@@ -4315,6 +4316,19 @@ function startDesp(b) {
   sparks(fx, fy, 18, '#fff'); G.shake = 8;
   if (yk) { bossSay(b, 'awaken', true); later(1.1, () => { if (G.boss === b) { text('Z注入！', b.x, b.y - 10, 20, '#ffe27a'); ring(b.x, b.y - 20, 110, '#ffe27a', 6); G.flash = 0.25; G.flashCol = '#f4d64e'; sfx('slam'); } }, true); }
   else text('ガードが外れた！', fx, fy - 60, 17, COL.memo);
+}
+// 5面の巨大社長：業務命令が終わるたびにZが抜けて縮み（1.5→1.35→1.2倍）、追い込みで元の社長の大きさ（1倍）に戻る。
+// 顔と体の当たり判定も同じ割合で小さくする（b.def は戦いごとの写しなので BOSSES は変わらない）
+const Z_SHRINK = [1.5, 1.35, 1.2];
+function zShrink(b, dt) {
+  const base = BOSSES.kyoshacho, done = (b.orderIdx || 0) - (b.order ? 1 : 0);
+  const to = b.desp ? 1 : Z_SHRINK[Math.min(Z_SHRINK.length - 1, done)];
+  if (b.sc === undefined) b.sc = base.scale;
+  if (to < (b.scTo || base.scale)) { b.scTo = to; const fy = b.y + b.def.faceY; burst(b.x, fy + 40, 16, '#fff6c8'); sparks(b.x, fy, 12, '#ffe27a'); text('Zが抜けた！', b.x, fy - 70, 17, '#ffe27a'); }
+  if (b.sc <= to) return;
+  b.sc = Math.max(to, b.sc - dt * 0.35);
+  const k = b.sc / base.scale, d = b.def;
+  d.scale = b.sc; d.faceR = base.faceR * k; d.faceY = base.faceY * k; d.body = [base.body[0] * k, base.body[1] * k];
 }
 // 3面の専務：構えている間ときどき「ヒック」でジョッキが下がる（溜め撃ちを待つ人への小さな好機。攻撃の流れは変えない）
 function hiccup(b, dt) {
