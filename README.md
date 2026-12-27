@@ -10,6 +10,7 @@
 | `metabo-burst/release.json` | Play で一般公開しているか・公開日。**手で直さない**：metabo-burst の Actions「Play 公開の切り替え」が書き換え、web.yml がここに置く |
 | `metabo-burst/img/` | 紹介ページ用画像（metabo-burst の store/ を縮小したもの） |
 | `metabo-burst/privacy.html` | メタボリック・バーストのプライバシーポリシー（元は tenmusu10/metabo-burst の `privacy.html`） |
+| `hoshu-jinro/index.html` | 保守監視人狼（ブラウザで遊ぶ人狼ゲーム）。1つの HTML にまとめた版で、直すときは元のソースから作り直す |
 | `app-ads.txt` | AdMob の販売者確認用（AdMob 登録後に追加） |
 
 公開URL：https://tenmusu10.github.io/metabo-burst/privacy.html
