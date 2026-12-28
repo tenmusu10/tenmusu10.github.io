@@ -11,39 +11,44 @@ h1,h2,h3,p,ul,ol,dl,dd,fieldset{margin:0;padding:0}ul,ol{list-style:none}h1{font
 button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:6px;background:var(--pane);min-height:38px;padding:5px 12px}button{cursor:pointer;font-weight:600}button:hover:not(:disabled){border-color:var(--ink)}button.main{background:var(--key);border-color:var(--key);color:#1a0800}button:disabled{opacity:.45;cursor:default}button.mini{min-height:32px;padding:2px 10px;font-size:14px}button.ic{min-height:32px;width:32px;padding:0}button[aria-pressed=true]{background:var(--ink);color:var(--pane);border-color:var(--ink)}
 input,select,textarea{width:100%;font-weight:500}input,.fields select,.rule select{font-family:var(--mono),"IBM Plex Sans JP",sans-serif}input:disabled,select:disabled{background:var(--soft);opacity:1;color:var(--sub)}:focus-visible{outline:3px solid var(--key);outline-offset:1px}
 .term{border-bottom:1.5px dotted var(--keyt);cursor:help}#tip{position:fixed;z-index:9;background:var(--ink);color:var(--pane);border-radius:6px;padding:8px 12px;font-size:14px}
-#toast{position:fixed;z-index:8;left:50%;top:60px;transform:translate(-50%,-140px);background:var(--ok);color:var(--pane);font-weight:600;border-radius:8px;padding:10px 20px;transition:transform .2s;max-width:90vw}#toast.bad{background:var(--ng)}#toast.on{transform:translate(-50%,0)}#net{position:fixed;z-index:8;top:0;left:0;right:0;background:var(--ng);color:var(--pane);text-align:center;font-weight:600;padding:4px}
+#toast{position:fixed;z-index:8;left:50%;top:60px;transform:translate(-50%,-260px);background:var(--ok);color:var(--pane);font-weight:600;border-radius:8px;padding:10px 20px;transition:transform .2s;max-width:90vw}#toast.bad{background:var(--ng)}#toast.on{transform:translate(-50%,0)}#net{position:fixed;z-index:8;top:0;left:0;right:0;background:var(--ng);color:var(--pane);text-align:center;font-weight:600;padding:4px}
 .tip{color:var(--sub)}.err{color:var(--ng);font-weight:600}.trap{background:var(--wn);border-radius:6px;padding:6px 10px}
 body.gate #app{display:none}body.live #gate{display:none}
+/* 警報 */
+#alarm{grid-area:al}#alarm:empty{display:none}.al,.rush{display:flex;align-items:center;gap:18px;padding:10px 18px;background:#c4122f;color:#fff}.al>b{font-size:22px;line-height:1.2;flex:none}.al p{flex:1;font-size:18px;font-weight:600;line-height:1.4}.al small{color:inherit;margin-left:12px}.al .t,.rush .t{font:600 24px/1 var(--mono);flex:none}.al button{background:#fff;color:#8f0a20;border-color:#fff;flex:none}.al2,.al1{background:var(--wn);color:var(--ink)}.al2 button,.al1 button{background:var(--pane);color:var(--ink);border-color:var(--ink)}.rush{background:var(--key);color:#1a0800;padding:6px 18px}.rush span:not(.t){flex:1;font-weight:500}
+@keyframes al{50%{background:#8f0a20}}.al3{animation:al 1.2s ease-in-out infinite}@keyframes hot{50%{opacity:.6}}
+.red #top{background:#4a0712;color:#fff}.last #left-time{color:#ffb000;animation:hot 1s steps(2,jump-none) infinite}.low #trust{animation:hot 1s steps(2,jump-none) infinite}
+.due{flex:none;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.due.hot{color:var(--ng)}.do{list-style:decimal;padding-left:1.5em;display:grid;gap:3px}.do li::marker{font-weight:600;color:var(--keyt)}.fields .look{border-left:4px solid var(--key);padding-left:10px;margin-left:-14px}.rd{grid-column:2;color:var(--keyt);font-weight:500}.rd:empty{display:none}.rule .rd{grid-column:2/-1;grid-row:auto}#side .hit{background:var(--wn);padding:4px 8px;border-radius:6px}
 /* 図 */
-.map{display:block;width:100%;height:auto;max-height:100%}.map path{fill:none;stroke:var(--sub);stroke-width:2.5}.map .dash{stroke-dasharray:6 6}.map .cloud{fill:var(--pane);stroke:var(--sub)}.map rect{fill:var(--pane);stroke:var(--sub);stroke-width:1.5}.map .shade{fill:var(--line);stroke:none}.map text{fill:var(--ink);font-size:14px;font-weight:600}.map .sub{fill:var(--sub);font-size:13px;font-weight:400}.map circle{fill:var(--ok)}.node[data-a]{cursor:pointer}.node.mine rect:not(.shade){stroke:var(--key);stroke-width:3}.node.on rect:not(.shade){fill:var(--wn)}.node:focus-visible{outline:none}.node:focus-visible rect{stroke:var(--ink);stroke-width:4}
+.map{display:block;width:100%;height:auto;max-height:100%}.map path{fill:none;stroke:var(--sub);stroke-width:2.5}.map .dash{stroke-dasharray:6 6}.map .cloud{fill:var(--pane);stroke:var(--sub)}.map rect{fill:var(--pane);stroke:var(--sub);stroke-width:1.5}.map .shade{fill:var(--line);stroke:none}.map text{fill:var(--ink);font-size:14px;font-weight:600}.map .sub{fill:var(--sub);font-size:13px;font-weight:400}.map circle{fill:var(--ok)}.node[data-a]{cursor:pointer}.node.mine rect:not(.shade){stroke:var(--key);stroke-width:3}.node.on rect:not(.shade){fill:var(--wn)}.node.stop rect:not(.shade){fill:var(--ngb);stroke:var(--ng);stroke-width:4}.map .halt{fill:var(--ng);font-size:13px}.node.stop circle{fill:var(--ng)}.node:focus-visible{outline:none}.node:focus-visible rect{stroke:var(--ink);stroke-width:4}
 /* 入口 */
 #gate{min-height:100%}.hero{background:#ff4f00;color:#1a0800;padding:clamp(24px,5vw,64px) max(5vw,16px) clamp(20px,3vw,40px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:32px;align-items:center}.hero h1{font-size:clamp(38px,5vw,64px);line-height:1.1;margin-bottom:16px}.hero p{font-size:18px;font-weight:500}.hero .map{--pane:#fff;--ink:#15181b;--sub:#5b3a28;--line:#c23c00;--ok:#0b7a43}
 .start{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--pane);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}.start>div{padding:24px 20px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:8px}.start>div:first-child{padding-left:0;border:0}.start label{font-weight:600}.run{display:flex;gap:8px;align-items:center}.run button{flex:none}.how{padding:32px max(5vw,16px) 56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px 40px}.how h2{grid-column:1/-1;font-size:24px}.how h3{font-size:17px}
 .lobby{max-width:640px;margin:0 auto;padding:40px 16px;display:grid;gap:14px}.code{font:600 72px/1 var(--mono);letter-spacing:.08em;color:var(--keyt)}.opts{display:grid;gap:10px}fieldset{border:0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}legend{font-weight:600}
 .reveal{display:grid;gap:4px}.reveal li{display:flex;gap:12px;align-items:center;background:var(--pane);border:1px solid var(--line);border-radius:6px;padding:8px 14px}.reveal b{flex:1}.reveal .wolf{background:var(--key);color:#1a0800;border-color:var(--key)}
 /* ゲーム */
-#app{height:100%;display:grid;grid-template:auto auto minmax(0,1fr)/270px minmax(0,1fr) 340px;grid-template-areas:"top top top" "left map right" "left work right";gap:1px;background:var(--line)}
+#app{height:100%;display:grid;grid-template:auto auto auto minmax(0,1fr)/270px minmax(0,1fr) 340px;grid-template-areas:"top top top" "al al al" "left map right" "left work right";gap:1px;background:var(--line)}
 #top{grid-area:top;background:var(--ink);color:var(--pane);display:flex;align-items:center;gap:24px;padding:8px 18px}#top button{background:none;color:inherit;border-color:currentColor;min-height:32px;padding:2px 10px;font-size:14px}#phase{font-size:19px;font-weight:700}#top .t{font:600 26px/1 var(--mono)}.tr{display:flex;align-items:center;gap:10px;flex:1;max-width:460px;font-weight:600}.tr b{font:600 26px/1 var(--mono);width:2.2em;text-align:right}.tr div{flex:1;height:12px;background:#8886;border-radius:3px;overflow:hidden}#bar{display:block;height:100%;background:light-dark(#4fd08c,#0b7a43);transition:width .6s}#bar.low{background:light-dark(#ff6b7d,#c4122f)}#maint{background:var(--wn);color:var(--ink);border-radius:4px;padding:2px 10px;font-size:14px}#top .sp{margin-left:auto}
 #left,#work,#map,#right{background:var(--pane)}#left{grid-area:left;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}#map{grid-area:map;padding:8px 14px;background:var(--soft)}#map:empty{display:none}#map .map{max-height:32vh}#work{grid-area:work;overflow-y:auto;padding:16px 18px 40px}#right{grid-area:right;display:grid;grid-template-rows:auto minmax(0,1.25fr) auto minmax(0,1fr) auto}
-.mon li{display:flex;gap:8px;align-items:center;padding:4px 6px;border-radius:4px;font-size:14px;line-height:1.4}.mon i{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}.mon span{flex:1}.mon b{color:var(--ok);font-size:13px;text-align:right}.mon .ng{background:var(--ngb);font-weight:600}.mon .ng i{background:var(--ng);border-radius:0}.mon .ng b{color:var(--ng)}.mon small{display:block;color:inherit;font-family:var(--mono)}.mon .lv3{outline:2px solid var(--ng);margin:2px 0}
+.mon li{display:flex;gap:8px;align-items:center;padding:4px 6px;border-radius:4px;font-size:14px;line-height:1.4}.mon i{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}.mon span{flex:1}.mon b{color:var(--ok);font-size:13px;text-align:right}.mon .ng{background:var(--ngb);font-weight:600}.mon .ng i{background:var(--ng);border-radius:0}.mon .ng b{color:var(--ng)}.mon em{display:block;font-style:normal;font-weight:400}.mon small{display:block;color:inherit;font-family:var(--mono)}.mon .lv3{outline:2px solid var(--ng);margin:2px 0}
 .team{display:grid;gap:6px}.team li{display:grid;grid-template-columns:1fr auto;line-height:1.4}.team span{font-size:13px;color:var(--sub)}.team small{grid-column:1/-1}.team .out b{text-decoration:line-through;color:var(--sub)}details summary{cursor:pointer;font-weight:600}
 #tabs{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}#side,#chat{overflow-y:auto;padding:10px 12px}#right h2{padding:8px 12px;border-block:1px solid var(--line);background:var(--soft)}#talkform{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--line)}#talkform button{flex:none}
 .log{display:grid;gap:10px}.log li{border-bottom:1px solid var(--line);padding-bottom:8px;font-size:14px;line-height:1.5}.log time{font-family:var(--mono);color:var(--sub)}.log em{font-style:normal;color:var(--keyt);font-weight:600}.df{font-size:14px}.df s,.df ins{font-family:var(--mono);text-decoration:none;padding:0 5px;margin-left:6px;border-radius:3px;background:var(--soft)}.df s{text-decoration:line-through;color:var(--sub)}.df ins{background:var(--wn)}.found{font-weight:600;color:var(--keyt)}
 .chat{display:grid;gap:5px;font-size:14px}.chat .sys{color:var(--sub)}.chat .me b{color:var(--keyt)}#side h3{margin:10px 0 2px}#side dl{display:grid;grid-template-columns:auto 1fr;gap:1px 12px;font-size:14px}#side dd{font-family:var(--mono),"IBM Plex Sans JP",sans-serif}#side .words{display:block}#side .words dt{font-weight:600;margin-top:8px}#side .words dd{font-family:inherit}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}.two>div{display:grid;gap:12px}.one{max-width:760px;margin:0 auto;display:grid;gap:14px}.big{font-size:20px;font-weight:600}.good{color:var(--ok)}.badt{color:var(--ng)}
-.tk{border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:grid;gap:6px}.tk header{display:flex;gap:8px;justify-content:space-between;align-items:start}.tk footer{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px}.tk.said{background:var(--soft);color:var(--sub)}.lv{flex:none;font-size:13px;font-weight:600}.lv.lv3{color:var(--ng)}
-.con{border:1px solid var(--line);border-radius:8px;padding:12px 16px;display:grid;gap:10px}.con header p{color:var(--sub);font-size:14px}.fields{display:grid;gap:6px}.fields label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;line-height:1.4}.fields label small{display:block}.act{display:flex;gap:8px;flex-wrap:wrap}.rules{display:grid;gap:6px;container-type:inline-size}.rule{display:grid;grid-template-columns:1.2em 5.6em minmax(0,1fr) auto minmax(0,1fr) 6.5em 32px 32px 32px;gap:4px;align-items:center}.rule input,.rule select{padding:4px 6px;font-size:14px}.rule:has(input:disabled){grid-template-columns:1.2em 5.6em minmax(0,1fr) auto minmax(0,1fr) 6.5em}@container(max-width:520px){.rule,.rule:has(input:disabled){grid-template-columns:1.2em minmax(0,1fr) auto minmax(0,1fr) 32px;row-gap:4px;padding-bottom:6px;border-bottom:1px solid var(--line)}.rule b{grid-row:1/3}.rule select[data-r$=act]{grid-area:2/2}.rule select[data-r$=svc]{grid-area:2/4}.rule .ic{grid-column:5}.rule .ic:last-child{grid-area:2/3;width:26px}}
+.tk{border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:grid;gap:6px}.tk header{display:flex;gap:8px;justify-content:space-between;align-items:start}.tk footer{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px}.tk.said{background:var(--soft);color:var(--sub)}.lv{font-size:13px;font-weight:600}.lv.lv3{color:var(--ng)}
+.con{border:1px solid var(--line);border-radius:8px;padding:12px 16px;display:grid;gap:10px}.con header p{color:var(--sub);font-size:14px}.fields{display:grid;gap:6px}.fields label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 12px;align-items:center;line-height:1.4}.fields label small{display:block}.act{display:flex;gap:8px;flex-wrap:wrap}.rules{display:grid;gap:6px;container-type:inline-size}.rule{display:grid;grid-template-columns:1.2em 5.6em minmax(0,1fr) auto minmax(0,1fr) 6.5em 32px 32px 32px;gap:4px;align-items:center}.rule input,.rule select{padding:4px 6px;font-size:14px}.rule:has(input:disabled){grid-template-columns:1.2em 5.6em minmax(0,1fr) auto minmax(0,1fr) 6.5em}@container(max-width:520px){.rule,.rule:has(input:disabled){grid-template-columns:1.2em minmax(0,1fr) auto minmax(0,1fr) 32px;row-gap:4px;padding-bottom:6px;border-bottom:1px solid var(--line)}.rule b{grid-row:1/3}.rule select[data-r$=act]{grid-area:2/2}.rule select[data-r$=svc]{grid-area:2/4}.rule .ic{grid-column:5}.rule [data-a=rm]{grid-area:2/3;width:26px}}
 .hops{display:grid;gap:3px}.hops li{border-left:4px solid var(--ok);padding:2px 10px;background:var(--soft)}.hops .ng{border-color:var(--ng);background:var(--ngb);font-weight:600}.hops .fin{font-weight:600}
 .inc,.talk{border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:grid;gap:4px}.inc header{line-height:1.5}.lost{float:right;color:var(--ng);font-weight:600}.inc ul{font-size:14px}.inc .lv3{color:var(--ng);font-weight:600}.talk i{font-style:normal;color:var(--sub);font-size:13px;margin-right:8px}.audit{display:grid;gap:6px}.audit li{display:grid;grid-template-columns:4.5em 1fr;gap:8px}.audit b{color:var(--ng)}.audit .ok b{color:var(--ok)}.audit .none b{color:var(--sub)}.audit small{display:block}.audit summary{font-size:14px}.ta{display:grid;font-weight:600}.ta textarea{font-weight:400;resize:vertical}
 .votes{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.votes button{display:grid;text-align:left;padding:10px 14px}.votes button b{font-size:17px}.votes [aria-pressed=true] small{color:inherit}.vlist{columns:2}
 #sheet:empty{display:none}#sheet{position:fixed;inset:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);display:grid;place-items:center;overflow:auto;padding:20px}.sheet{background:var(--pane);border-radius:12px;padding:28px 32px;max-width:600px;display:grid;gap:10px;border-top:10px solid var(--ink)}.sheet.wolf{border-color:var(--key)}.sheet h1{font-size:36px}
 @media(max-width:1180px){#app{grid-template-columns:230px minmax(0,1fr) 290px}.two{grid-template-columns:1fr}}
-@media(max-width:900px){.hero,.start{grid-template-columns:1fr}.start>div{padding:16px 0;border:0;border-top:1px solid var(--line)}#app{height:auto;display:block}.tr{flex:1 1 100%;order:5}#top{flex-wrap:wrap;gap:8px 16px;position:sticky;top:0;z-index:4}#left,#work,#map,#right{margin-bottom:1px}#side,#chat{max-height:50vh}.fields label{grid-template-columns:1fr;gap:2px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:900px){.hero,.start{grid-template-columns:1fr}.start>div{padding:16px 0;border:0;border-top:1px solid var(--line)}#app{height:auto;display:block}.tr{flex:1 1 100%;order:5}#top{flex-wrap:wrap;gap:8px 16px;position:sticky;top:0;z-index:4}#left,#work,#map,#right{margin-bottom:1px}#side,#chat{max-height:50vh}.fields label{grid-template-columns:1fr;gap:2px}.rd{grid-column:1}.al{flex-wrap:wrap;gap:6px 12px}.al p{flex:1 1 60%}#alarm{position:sticky;top:0;z-index:3}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body class="gate">
 <div id="net" role="status" hidden>通信が切れています。つなぎなおしています…</div>
 <div id="gate"></div>
-<div id="app"><header id="top"><span id="phase"></span><span id="time-l">のこり <span class="t" id="left-time"></span></span><div class="tr">信頼度 <b id="trust"></b><div><i id="bar"></i></div></div><span id="maint" hidden>お引っこし作業中：関係する障害は減点なし</span><button type="button" class="sp" id="snd" data-a="snd"></button><button type="button" data-a="exit">出る</button></header>
+<div id="app"><header id="top"><span id="phase"></span><span id="time-l">のこり <span class="t" id="left-time"></span></span><div class="tr">信頼度 <b id="trust"></b><div><i id="bar"></i></div></div><span id="maint" hidden>お引っこし作業中：関係する障害は減点なし</span><button type="button" class="sp" id="snd" data-a="snd"></button><button type="button" data-a="exit">出る</button></header><div id="alarm"></div>
 <aside id="left"></aside><div id="map"></div><main id="work"></main>
 <aside id="right"><div id="tabs"><button type="button" class="mini" data-a="side" data-v="log">操作ログ</button><button type="button" class="mini" data-a="side" data-v="ledger">台帳</button><button type="button" class="mini" data-a="side" data-v="words">ことば</button></div><div id="side" data-tail="1"></div><h2>チャット</h2><div id="chat" data-tail="1"></div><form id="talkform"><input id="say" maxlength="200" autocomplete="off" aria-label="チャットに書く" placeholder="みんなに話す"><button class="mini">送る</button></form></aside></div>
 <div id="sheet"></div><div id="tip" role="tooltip" hidden></div><div id="toast" role="status"></div>
@@ -73,23 +78,23 @@ const Network = (() => {
   const ports = names => names.map((n, i) => ({ k: 'p' + (i + 1), label: `ポート${i + 1}`, note: n, type: 'select', opts: VLANS }));
   const SEAT = ['席1', '席2', '席3', '席4', '席5', '席6', '空き', 'CORE-1への幹線'];
   const DEV = {
-    fw: { name: 'FW-1', kind: 'ファイアウォール', job: '外と中の通信を見はる門番', fields: [
+    fw: { nick: '門番', name: 'FW-1', kind: 'ファイアウォール', job: '外と中の通信を見はる門番', fields: [
       { k: 'wanGw', label: 'インターネット側の次の行き先', type: 'ip' }, { k: 'webTo', label: 'ホームページあて通信の転送先（NAT）', type: 'ip' }, { k: 'rules', label: '通信ルール（上から順に、最初に合った行だけが効く）', type: 'rules' }] },
-    core: { name: 'CORE-1', kind: 'コアスイッチ', job: '社内の通信の中心の交差点', fields: [
+    core: { nick: '交差点', name: 'CORE-1', kind: 'コアスイッチ', job: '社内の通信の中心の交差点', fields: [
       ...[['10', '営業'], ['20', '開発'], ['30', 'サーバー'], ['40', '来客'], ['50', 'カメラ']].map(([v, n]) => ({ k: 'gw' + v, label: `VLAN ${v}（${n}）の出入り口`, type: 'ip' })),
       { k: 'def', label: 'そのほか全部の行き先（デフォルトルート）', type: 'ip' }, { k: 'osaka', label: '大阪 10.2.0.0/16 への行き先', type: 'ip' }, { k: 'nagoya', label: '名古屋 10.3.0.0/16 への行き先', type: 'ip' }, { k: 'fukuoka', label: '福岡 10.4.0.0/16 への行き先', type: 'ip' }] },
-    swa: { name: 'SW-2F', kind: '2階のスイッチ', job: '営業の席をつなぐ', fields: [...ports(SEAT), { k: 'trunk', label: '幹線に通すVLANの一覧', type: 'text' }] },
-    swb: { name: 'SW-3F', kind: '3階のスイッチ', job: '開発の席をつなぐ', fields: [...ports(SEAT), { k: 'trunk', label: '幹線に通すVLANの一覧', type: 'text' }] },
-    sws: { name: 'SW-SV', kind: 'サーバースイッチ', job: 'サーバーをつなぐ', fields: [...ports(['', '', '', '', '', '', '', 'CORE-1への幹線']), { k: 'trunk', label: '幹線に通すVLANの一覧', type: 'text' }] },
-    wifi: { name: 'AP-1/2/3', kind: 'Wi-Fi', job: '社員用と来客用の電波', fields: [
+    swa: { nick: '2階の配線', name: 'SW-2F', kind: '2階のスイッチ', job: '営業の席をつなぐ', fields: [...ports(SEAT), { k: 'trunk', label: '幹線に通すVLANの一覧', type: 'text' }] },
+    swb: { nick: '3階の配線', name: 'SW-3F', kind: '3階のスイッチ', job: '開発の席をつなぐ', fields: [...ports(SEAT), { k: 'trunk', label: '幹線に通すVLANの一覧', type: 'text' }] },
+    sws: { nick: 'サーバー配線', name: 'SW-SV', kind: 'サーバースイッチ', job: 'サーバーをつなぐ', fields: [...ports(['', '', '', '', '', '', '', 'CORE-1への幹線']), { k: 'trunk', label: '幹線に通すVLANの一覧', type: 'text' }] },
+    wifi: { nick: 'Wi-Fi', name: 'AP-1/2/3', kind: 'Wi-Fi', job: '社員用と来客用の電波', fields: [
       ...[1, 2, 3].map(i => ({ k: 'ch' + i, label: `AP-${i} のチャンネル`, type: 'text' })), { k: 'staff', label: '社員用Wi-FiのVLAN', type: 'select', opts: VLANS.slice(0, 5) }, { k: 'guest', label: '来客用Wi-FiのVLAN', type: 'select', opts: VLANS.slice(0, 5) }, { k: 'pass', label: '来客用のパスワード', type: 'text' }, { k: 'iso', label: '来客どうしの通信', type: 'select', opts: [['deny', '見えないようにする'], ['allow', '見えるようにする']] }] },
-    vpn: { name: 'RT-OSAKA', kind: '大阪のルーター', job: '大阪と東京を暗号の道でつなぐ', fields: [
+    vpn: { nick: '大阪の道', name: 'RT-OSAKA', kind: '大阪のルーター', job: '大阪と東京を暗号の道でつなぐ', fields: [
       { k: 'peer', label: '東京側の相手アドレス', type: 'ip' }, { k: 'key', label: '使う暗号カギ', type: 'select', opts: ['KEY-2026B', 'KEY-2027A', 'KEY-2027B', 'KEY-2027A-TEST'].map(x => [x, x]) }, { k: 'nets', label: '東京へ送るネットワークの一覧', type: 'text' }] },
-    dns: { name: 'DNS-1', kind: 'DNSサーバー', job: '名前からアドレスを教える電話帳', fields: [
+    dns: { nick: '電話帳', name: 'DNS-1', kind: 'DNSサーバー', job: '名前からアドレスを教える電話帳', fields: [
       ...[['www', 'ホームページ'], ['mail', 'メール'], ['db', 'データベース'], ['file', 'ファイルサーバー'], ['wiki', '社内メモ']].map(([k, n]) => ({ k, label: `${k}.minato.example（${n}）`, type: 'ip' })), { k: 'fwd', label: '社外の名前を聞きに行く先', type: 'ip' }, { k: 'ttl', label: '答えを覚えておく時間（秒）', type: 'text' }] },
-    dhcp: { name: 'DHCP-1', kind: 'DHCPサーバー', job: 'PCにアドレスを配る係', fields: [
+    dhcp: { nick: '番号くばり', name: 'DHCP-1', kind: 'DHCPサーバー', job: 'PCにアドレスを配る係', fields: [
       ...[['10', '営業'], ['20', '開発'], ['40', '来客']].flatMap(([v, n]) => [{ k: 's' + v, label: `VLAN ${v}（${n}）配る範囲の最初`, type: 'ip' }, { k: 'e' + v, label: `VLAN ${v}（${n}）配る範囲の最後`, type: 'ip' }, { k: 'g' + v, label: `VLAN ${v}（${n}）教える出入り口`, type: 'ip' }]), { k: 'dns', label: '教えるDNSサーバー', type: 'ip' }, { k: 'lease', label: '貸し出す時間（秒）', type: 'text' }] },
-    srv: { name: 'WEB-1/DB-1', kind: 'サーバー', job: 'ホームページとデータベース', fields: [
+    srv: { nick: 'サーバー', name: 'WEB-1/DB-1', kind: 'サーバー', job: 'ホームページとデータベース', fields: [
       { k: 'webIp', label: 'WEB-1 のアドレス', type: 'ip' }, { k: 'webGw', label: 'WEB-1 の出入り口', type: 'ip' }, { k: 'cert', label: 'ホームページの証明書', type: 'select', opts: ['www.minato.example（2027年1月まで）', 'www.minato.example（2028年1月まで）', 'www.minato.example（2026年1月まで）', 'shop.minato.example（2028年1月まで）'].map(x => [x, x]) }, { k: 'webDb', label: 'WEB-1 が使うDBのアドレス', type: 'ip' },
       { k: 'dbAllow', label: 'DB-1 が受けつける相手', type: 'ip' }, { k: 'clean', label: 'DB-1 で消すフォルダー', type: 'select', opts: [['none', 'なにも消さない'], ['log-2024', '/var/log/old-2024（古い記録）'], ['data', '/var/lib/db（データベース本体）'], ['backup', '/backup/latest（最新のバックアップ）'], ['log-now', '/var/log/current（今の記録）']] }, { k: 'backup', label: 'DB-1 バックアップの開始時刻', type: 'text' }] },
   };
@@ -181,15 +186,15 @@ const Network = (() => {
 
   // ---- 監視項目。lv 3=重大 2=中 1=小 ----
   const CHECK = [
-    { id: 'web', name: 'お客さま → ホームページ', lv: 3, ok: T('client', 'web') }, { id: 'webdb', name: 'ホームページ → データベース', lv: 3, ok: (c, w) => T('web', 'db')(c, w) && c.srv.clean !== 'data' },
-    { id: 'sales', name: '営業のPC → インターネット', lv: 3, ok: T('sales', 'inet') }, { id: 'dev', name: '開発のPC → インターネット', lv: 2, ok: T('dev', 'inet') },
-    { id: 'partner', name: '取引先 → ホームページ', lv: 2, ok: T('partner', 'web') }, { id: 'mail', name: '社員 → メール', lv: 2, ok: T('sales', 'mail') },
-    { id: 'osaka', name: '大阪 → データベース', lv: 2, ok: T('osaka', 'db') }, { id: 'swifi', name: '社員のWi-Fi', lv: 1, ok: (c, w) => c.wifi.staff === '10' && chOk(c) && T('staffwifi', 'inet')(c, w) },
-    { id: 'guest', name: '来客のWi-Fi', lv: 1, ok: T('guest', 'inet') }, { id: 'seat2', name: '2階の全部の席', lv: 1, ok: (c, w) => seats(c, w, 'swa') }, { id: 'seat3', name: '3階の全部の席', lv: 1, ok: (c, w) => seats(c, w, 'swb') },
-    { id: 'name', name: '名前の案内（DNS）', lv: 1, ok: (c, w) => dnsUp(c, w) && c.dns.www === c.srv.webIp && c.dns.db === FIXED.db && c.dns.mail === FIXED.mail },
-    { id: 'cam', name: '防犯カメラ', lv: 1, ok: (c, w) => !w.cam || (c.core.gw50 === w.camGw && uplink(c, 'swa', 50) && uplink(c, 'swb', 50)) },
-    { id: 'leakin', name: '安全：来客から社内が見えない', lv: 3, ok: c => c.wifi.guest === '40' && !rule(c, '10.1.40.50', FIXED.db, '5432').ok && !rule(c, '10.1.40.50', '10.1.10.50', '443').ok },
-    { id: 'leakout', name: '安全：外からDBや管理画面が見えない', lv: 3, ok: c => !rule(c, FIXED.client, FIXED.db, '5432').ok && !rule(c, FIXED.client, c.srv.webIp, '8443').ok },
+    { id: 'web', hit: 'お客さまがホームページを開けません', test: ['client', 'web'], name: 'お客さま → ホームページ', lv: 3, ok: T('client', 'web') }, { id: 'webdb', hit: 'ホームページに中身が出ません。注文が全部止まっています', test: ['web', 'db'], name: 'ホームページ → データベース', lv: 3, ok: (c, w) => T('web', 'db')(c, w) && c.srv.clean !== 'data' },
+    { id: 'sales', hit: '営業の全員がインターネットを使えません', test: ['sales', 'inet'], name: '営業のPC → インターネット', lv: 3, ok: T('sales', 'inet') }, { id: 'dev', hit: '開発の全員がインターネットを使えません', test: ['dev', 'inet'], name: '開発のPC → インターネット', lv: 2, ok: T('dev', 'inet') },
+    { id: 'partner', hit: '取引先がホームページを開けません', test: ['partner', 'web'], name: '取引先 → ホームページ', lv: 2, ok: T('partner', 'web') }, { id: 'mail', hit: '社員がメールを読めません', test: ['sales', 'mail'], name: '社員 → メール', lv: 2, ok: T('sales', 'mail') },
+    { id: 'osaka', hit: '大阪の事務所の仕事が止まっています', test: ['osaka', 'db'], name: '大阪 → データベース', lv: 2, ok: T('osaka', 'db') }, { id: 'swifi', hit: '社員のWi-Fiが、おそいか、つながりません', test: ['staffwifi', 'inet'], name: '社員のWi-Fi', lv: 1, ok: (c, w) => c.wifi.staff === '10' && chOk(c) && T('staffwifi', 'inet')(c, w) },
+    { id: 'guest', hit: '来客がWi-Fiにつながりません', test: ['guest', 'inet'], name: '来客のWi-Fi', lv: 1, ok: T('guest', 'inet') }, { id: 'seat2', hit: '2階に、つながらない席があります', name: '2階の全部の席', lv: 1, ok: (c, w) => seats(c, w, 'swa') }, { id: 'seat3', hit: '3階に、つながらない席があります', name: '3階の全部の席', lv: 1, ok: (c, w) => seats(c, w, 'swb') },
+    { id: 'name', hit: '名前からサーバーをさがせません', test: ['sales', 'mail'], name: '名前の案内（DNS）', lv: 1, ok: (c, w) => dnsUp(c, w) && c.dns.www === c.srv.webIp && c.dns.db === FIXED.db && c.dns.mail === FIXED.mail },
+    { id: 'cam', hit: '防犯カメラの映像がうつりません', name: '防犯カメラ', lv: 1, ok: (c, w) => !w.cam || (c.core.gw50 === w.camGw && uplink(c, 'swa', 50) && uplink(c, 'swb', 50)) },
+    { id: 'leakin', hit: '来客のスマホから、社内の秘密が見えています', name: '安全：来客から社内が見えない', lv: 3, ok: c => c.wifi.guest === '40' && !rule(c, '10.1.40.50', FIXED.db, '5432').ok && !rule(c, '10.1.40.50', '10.1.10.50', '443').ok },
+    { id: 'leakout', hit: '世界中から、会社の裏側が見えています', name: '安全：外からDBや管理画面が見えない', lv: 3, ok: c => !rule(c, FIXED.client, FIXED.db, '5432').ok && !rule(c, FIXED.client, c.srv.webIp, '8443').ok },
   ];
   const check = (c, w) => Object.fromEntries(CHECK.map(x => [x.id, !!x.ok(c, w)]));
   return { ip, str, net, inNet, list, has, DEV, VLANS, FIXED, LINES, FROM, TO, CHECK, fresh, trace, rule, check, chOk, poolOk };
@@ -313,14 +318,90 @@ const Tickets = (() => {
 })();
 if (typeof module !== 'undefined') module.exports = Tickets;
 
+// チケットを、知識がなくても進められる言葉にする。why = なにが起きているか、do = 手順、see = 台帳の見出し、look = 目印をつける設定欄。
+// 番号そのものや、うっかり消しやすい所は書かない。そこを自分でたしかめるのが遊びの中心。
+if (typeof module !== 'undefined') globalThis.Network = require('./network.js');
+const Guide = (() => {
+  const N = Network, dep = { 10: '営業', 20: '開発', 40: '来客' };
+  const L = { vlan: 'VLANの番号と範囲', srv: 'サーバー', line: '拠点の回線', out: '社外の番号', dhcp: '配ってはいけない番号（DHCP）', range: '範囲の書き方' };
+  const site = n => p => ({ why: `新しい${n}の事務所ができました。会社のネットワークとつなぎます。`, do: [`台帳で「${n}・${p.l}」の番号を見る`, `「${n}」の行き先に、その番号を入れる`, '反映する。ほかの行はさわらない'], see: L.line });
+  const T = {
+    block: p => ({ why: 'ホームページが、特定の番号の相手からこうげきされています。その相手だけを、入口で止めます。', do: [`止める相手は 198.51.100.${p.b} から ${p.hi.split('.')[3]} まで。何こ分かを数え、台帳で「/◯◯」の書き方を見る`, '「ルールを足す」で「止める」を作り、「どこから」に 198.51.100.◯/◯◯ と入れる', 'ルールは上から順に見られる。↑で、効く場所まで上げる', 'ルールの下に出る説明が、止めたい範囲と同じか見て、反映する'], see: L.range, note: 'すぐ近くの番号に、大事な取引先（198.51.100.200）がいます。' }),
+    admin: p => ({ why: '修理をたのむ保守会社だけに、ホームページの裏側（管理画面）を見せます。ほかの人に見えると大事故です。', do: ['「ルールを足す」で「通す」を作る', `「どこから」に、保守会社の番号 ${p.a} を入れる`, '「どこへ」に WEB-1 の番号（台帳にある）、種類に「8443 管理画面」をえらぶ', '↑で、効く場所まで上げて反映する'], see: L.srv, note: 'any は「だれでも」という意味です。' }),
+    wan: () => ({ why: '回線会社が、入口の機械を新しくしました。インターネットへの出口を、新しいほうに切りかえます。', do: ['台帳で「回線会社ルーター」の番号を見る（2つある）', '「インターネット側の次の行き先」を、今使っていないほうに変える', '反映する'], see: L.out }),
+    osaka: p => ({ why: `大阪の事務所への道を「${p.n}」に切りかえます。`, do: [`台帳で「${p.n}」の番号を見る`, '「大阪」の行き先に、その番号を入れる', '反映する'], see: L.line, note: '名古屋や福岡の番号が、すぐ下にならんでいます。' }),
+    nagoya: site('名古屋'), fukuoka: site('福岡'),
+    seat: p => ({ why: `席${p.p}の人が「${dep[p.v]}」の仕事に変わりました。席の線を「${dep[p.v]}」のグループにつなぎかえます。`, do: [`ポート${p.p}（席${p.p}）をさがす`, `「${dep[p.v]}」のグループをえらぶ`, '反映する。となりの席はさわらない'], see: L.vlan }),
+    broken: p => ({ why: `ポート${p.a}の差しこみ口がこわれかけています。線はもう、ポート${p.b}に差しかえました。`, do: [`ポート${p.a}が、今どのグループか見る`, `ポート${p.b}を、同じグループにする`, `ポート${p.a}を「止める」にして、反映する`] }),
+    spare: p => ({ why: `ポート${p.p}の席に、新しい「${dep[p.v]}」の人が来ます。`, do: [`ポート${p.p}を「${dep[p.v]}」のグループにする`, '反映する。「幹線」はさわらなくてよい'], see: L.vlan }),
+    srvport: p => ({ why: `サーバー ${p.s.toUpperCase()}-1 の線を、ポート${p.a}からポート${p.b}に差しかえます。`, do: [`ポート${p.b}を「30 サーバー」にする`, `ポート${p.a}を「止める」にする`, '2つともできているか見て、いっしょに反映する。すると現場の人が線を差しかえます'], see: L.srv, note: 'ほかのポートには、別のサーバーがつながっています。' }),
+    test: p => ({ why: `ポート${p.b}に、「${dep[p.v]}」の実験用サーバーをつなぎます。`, do: [`ポート${p.b}を「${dep[p.v]}」のグループにする`, `いちばん下の「幹線に通すVLANの一覧」に、「${dep[p.v]}」の番号をコンマで足す`, '一覧の下に出る名前を見て、反映する'], see: L.vlan, note: '一覧に書いていないグループは、通れなくなります。' }),
+    unused: () => ({ why: '使っていない差しこみ口から、知らない人が入れると危険です。空いている口を全部とじます。', do: ['台帳の「サーバー」で、使っているポートの番号を全部見る', 'のっていないポート（1〜7）を「止める」にする', '反映する'], see: L.srv }),
+    ch: p => ({ why: 'Wi-Fiの電波がぶつかって、おそくなっています。3台の電波の番号を、はなします。', do: [`AP-${p.i} のチャンネルを ${p.a} にする`, `AP-${p.j} のチャンネルを ${p.b} にする`, 'のこりの1台は、1・6・11のうち、まだ使っていない番号にして反映する'] }),
+    pass: p => ({ why: 'お客さん用のWi-Fiの、新しいパスワードの紙を受付に置きました。', do: [`「来客用のパスワード」を ${p.t} に書きかえる`, '1文字ずつ見くらべて、反映する'] }),
+    iso: p => ({ why: p.v === 'allow' ? '今日は展示会です。お客さんどうしで、データを見せあえるようにします。' : '展示会が終わりました。お客さんどうしが見えないように、もどします。', do: [`「来客どうしの通信」を「${p.v === 'allow' ? '見えるようにする' : '見えないようにする'}」にする`, '反映する。「来客用Wi-FiのVLAN」はさわらない'] }),
+    key: p => ({ why: '大阪との会話を守る「暗号のカギ」を、新しいものに交換します。', do: [`2027年の${p.t.endsWith('A') ? '前半' : '後半'}用のカギをえらぶ（Aが前半、Bが後半）`, '名前を最後まで読んで、反映する'] }),
+    nets: p => p.b ? { why: '大阪の人が、東京の「開発」のデータも使うことになりました。今の「サーバー」も、そのまま使います。', do: ['台帳で「開発」の範囲を見る', '「東京へ送るネットワークの一覧」に、コンマで足す', '一覧の下に出る名前を見て、反映する'], see: L.vlan, note: '一覧に書いていない所は、使えなくなります。' } : { why: '大阪の開発の仕事が終わりました。大阪からは「サーバー」だけが見えるようにもどします。', do: ['「東京へ送るネットワークの一覧」から「開発」の範囲を消す', '「サーバー」だけが残っているか見て、反映する'], see: L.vlan },
+    peer: () => ({ why: '東京側の入り口が、新しい番号に変わります。', do: ['台帳で「VPNの入り口」の番号を見る（2つある）', '「東京側の相手アドレス」を、今使っていないほうに変える', '反映する'], see: L.out }),
+    rec: p => ({ why: `「${p.k}」という名前で、${p.k === 'file' ? 'ファイルサーバー' : '社内メモ'}が開けるようにします。電話帳に1行書き足す仕事です。`, do: [`台帳で${p.k === 'file' ? 'ファイルサーバー' : '社内メモ'}の番号を見る`, `「${p.k}.minato.example」の空いている欄に入れる`, '反映する。上の行はさわらない'], see: L.srv }),
+    ttl: p => ({ why: 'もうすぐサーバーの引っこしがあります。古い番号を長く覚えないようにします。', do: [`「答えを覚えておく時間」を ${p.m}分にする。入れる数字の単位は「秒」（1分は60秒）`, '下に出る時間を見て、反映する'] }),
+    fwd: () => ({ why: '回線会社の電話帳（DNS）が、新しい番号に変わります。', do: ['台帳で「回線会社のDNS」の番号を見る（2つある）', '「社外の名前を聞きに行く先」を、今使っていないほうに変える', '反映する'], see: L.out }),
+    pool: p => ({ why: `「${dep[p.v]}」のPCがふえて、配る番号が足りなくなりそうです。${p.n}台分以上にふやします。`, do: ['台帳で、配ってはいけない番号を見る', `「VLAN ${p.v}（${dep[p.v]}）配る範囲の最後」の番号を大きくする`, `下に出る台数が ${p.n}台以上か見て、反映する`], see: L.dhcp }),
+    lease: p => ({ why: 'PCに番号を貸す時間を変えます。', do: [`「貸し出す時間」を ${p.h}時間にする。入れる数字の単位は「秒」（1時間は3600秒）`, '下に出る時間を見て、反映する'] }),
+    cert: () => ({ why: 'ホームページの身分証（証明書）が、もうすぐ期限切れです。切れるとお客さんが見られなくなります。', do: ['名前が www.minato.example のものをさがす', 'その中で、期限がいちばん先のものをえらぶ', '名前と期限をもう一度読んで、反映する'] }),
+    disk: () => ({ why: 'データベースの置き場所がいっぱいです。古い記録を消して、空きを作ります。', do: ['「DB-1 で消すフォルダー」から、2024年の古い記録をえらぶ', '本当に消してよいものか、もう一度読んで、反映する。消したものは大事故になることがあります'] }),
+    backup: p => ({ why: `データのコピーを取る時刻を決めます。コピーには${p.len}分かかり、ほかの作業と重なると失敗します。`, do: [`使えない時間は、${hm(p.a)}〜${hm(p.b)} と、${hm(p.d)}〜06:00`, `その間の空きに、${p.len}分がすっぽり入る始まりの時刻を考える（1時よりあと）`, '「03:05」のような形で入れて、反映する'] }),
+    'J:move/srv': p => ({ why: 'ホームページのサーバーが引っこします。3つの機器を、息を合わせて変えないと、ホームページが止まります。', do: ['チャットか声で「せーの」の相談をする', `「WEB-1 のアドレス」を ${p.a} にする`, `「DB-1 が受けつける相手」も ${p.a} にする`, '合図といっしょに反映する'] }),
+    'J:move/fw': p => ({ why: 'ホームページのサーバーが引っこします。3つの機器を、息を合わせて変えないと、ホームページが止まります。', do: ['チャットか声で「せーの」の相談をする', `「転送先」を ${p.a} にする`, `通信ルールの中の ${p.old} も ${p.a} にする`, '合図といっしょに反映する'] }),
+    'J:move/dns': p => ({ why: 'ホームページのサーバーが引っこします。3つの機器を、息を合わせて変えないと、ホームページが止まります。', do: ['チャットか声で「せーの」の相談をする', `「www」の番号を ${p.a} にする`, '合図といっしょに反映する'] }),
+    'J:cam/core': p => ({ why: '防犯カメラ用に、新しいグループ（VLAN 50）を作ります。', do: [`カメラの範囲は 10.1.50.0/${p.p}。台帳で「/${p.p}」が何こ分か見る`, '10.1.50.0 から数えて、最後の番号を出す（16こなら 0〜15 で、最後は 15）', '最後の番号は特別で使えない。その1つ前を「VLAN 50 の出入り口」に入れて、反映する'], see: L.range }),
+    'J:cam/sw': () => ({ why: '防犯カメラの映像が、この機器を通れるようにします。', do: ['いちばん下の「幹線に通すVLANの一覧」に、カメラの番号をコンマで足す', '一覧の下に出る名前を見て、反映する'], see: L.vlan, note: '一覧に書いていないグループは、通れなくなります。' }),
+  };
+  function hm(m) { return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }
+  const LOOK = { unused: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'], ch: ['ch1', 'ch2', 'ch3'], pool: null, clean: null };
+  const key = (tid, dev) => tid.startsWith('J:') ? tid + '/' + (tid === 'J:cam' && dev !== 'core' ? 'sw' : dev) : tid;
+  function get(tid, dev, p, sol) { const f = T[key(tid, dev)]; return f ? { ...f(p), look: LOOK[tid] || Object.keys(sol) } : null; }
+
+  // ---- 入れた番号の意味を、その場で言葉にする ----
+  const SEG = [['10.1.10.0/24', '営業'], ['10.1.20.0/24', '開発'], ['10.1.30.0/24', 'サーバー'], ['10.1.40.0/24', '来客'], ['10.1.50.0/24', 'カメラ'], ['10.0.0.0/8', '社内ぜんぶ']];
+  const VL = { 10: '営業', 20: '開発', 30: 'サーバー', 40: '来客', 50: 'カメラ' };
+  const KNOWN = { '203.0.113.1': '回線会社ルーター', '203.0.113.6': '回線会社ルーター', '203.0.113.2': 'VPNの入り口', '203.0.113.3': 'VPNの入り口', '203.0.113.53': '回線会社のDNS', '203.0.113.54': '回線会社のDNS', '10.1.99.1': 'FW-1 の内側', '10.1.30.20': 'DB-1', '10.1.30.30': 'MAIL-1', '10.1.30.53': 'DNS-1', '10.1.30.40': 'ファイルサーバー', '10.1.30.41': '社内メモ', '198.51.100.200': '取引先', ...Object.fromEntries(Object.entries(N.LINES).map(([a, b]) => [b, a])) };
+  function who(a, web) { a = String(a).trim(); if (web.includes(a)) return 'WEB-1'; const g = /^10\.1\.(10|20|30|40)\.1$/.exec(a); return KNOWN[a] || (g ? VL[g[1]] + 'の出入り口' : ''); }
+  function place(s, web) {
+    s = String(s).trim(); if (s === 'any') return 'どこでも'; if (!s) return '（まだ空）'; const n = N.net(s); if (!n) return '（書き方がちがう）';
+    if (n[0] === n[1]) return who(N.str(n[0]), web) || N.str(n[0]);
+    const g = SEG.find(x => N.net(x[0]).join() === n.join()); return g ? g[1] : `${N.str(n[0])}〜${N.str(n[1])}（${n[1] - n[0] + 1}こ）`;
+  }
+  const SV = { any: '全部の通信', 443: 'ホームページ', 8443: '管理画面', 5432: 'データベース', 25: 'メール' };
+  const rule = (r, web) => `${place(r.src, web)} から ${place(r.dst, web)} への ${SV[r.svc] || r.svc} を${r.act === 'allow' ? '通す' : '止める'}`;
+  const dur = s => { s = String(s).trim(); if (!/^\d{1,8}$/.test(s)) return '数字で入れます'; s = +s; return '＝ ' + (s >= 3600 && s % 3600 === 0 ? s / 3600 + '時間' : s >= 60 ? (s % 60 ? '約' : '') + Math.floor(s / 60) + '分' : s + '秒'); };
+  // c = その機器の設定（書きかけをふくむ）
+  function read(dev, f, c, web) {
+    const x = c[f.k];
+    if (f.k === 'trunk') { const a = N.list(x); return a.length ? '通れる：' + a.map(v => VL[v] || `${v}（台帳にない）`).join('・') : '通れる：なし'; }
+    if (f.k === 'nets') { const a = N.list(x); return '見える：' + (a.map(s => place(s, web)).join('・') || 'なし'); }
+    if (f.k === 'ttl' || f.k === 'lease') return dur(x);
+    if (dev === 'dhcp' && f.k[0] === 'e') { const a = N.ip(c['s' + f.k.slice(1)]), b = N.ip(x); return a === null || b === null || b < a ? '台数を数えられません' : `＝ ${b - a + 1}台分`; }
+    if (dev === 'dhcp' && f.k[0] === 's') return '';
+    if (f.type === 'ip') return !String(x).trim() ? '' : N.ip(x) === null ? '番号の形がちがいます' : who(x, web) ? '＝ ' + who(x, web) : f.k === 'gw50' ? '' : '台帳にない番号です';
+    return '';
+  }
+  return { get, read, rule, L };
+})();
+if (typeof module !== 'undefined') module.exports = Guide;
+
 // ゲームの進行。親の端末だけで動く。画面も通信も知らない。
-if (typeof module !== 'undefined') { globalThis.Network = require('./network.js'); globalThis.Tickets = require('./tickets.js'); }
+if (typeof module !== 'undefined') { globalThis.Network = require('./network.js'); globalThis.Tickets = require('./tickets.js'); globalThis.Guide = require('./guide.js'); }
 const Game = (() => {
   const N = Network, MIN = 4, MAX = 10, DEVS = Object.keys(N.DEV);
-  const DRAIN = { 3: .11, 2: .055, 1: .025 }, CAP = .24, WRONG = 18, UNDONE = 14;
+  const DRAIN = { 3: .11, 2: .055, 1: .025 }, CAP = .24, WRONG = 18, UNDONE = 14, LATE = 1.5;
+  // 混む時間。この間に止まると、信頼度が2倍の速さでへる
+  const RUSH = { tv: { hit: ['web', 'webdb', 'partner', 'name'], pre: 'まもなくテレビで会社が紹介されます。', now: 'テレビで紹介中です。ホームページにお客さまが集まっています。' }, close: { hit: ['sales', 'dev', 'mail', 'osaka'], pre: 'まもなく月末のしめ切りです。', now: '月末のしめ切り直前です。社員がいっせいに仕事をしています。' } };
+  // 障害が長引くと、とどく声
+  const VOICE = [[25, x => `【受付】${x.hit}。電話が鳴りはじめました。`], [60, () => '【部長】まだ直りませんか？ 原因はどの機器ですか？'], [110, () => '【社長】いつ直るのか、だれか説明してください。']];
   // 人数でオオカミの数が変わるので、減り方もそろえる（test/sim.js で決めた値）
   const scale = g => g.solo ? .6 : g.players.length < 7 ? SC[0] : SC[1];
-  const SC = [.62, .37];
+  const SC = [.56, .31];
   const pick = (a, r) => a[Math.floor(r() * a.length)];
   const shuffle = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const copy = x => JSON.parse(JSON.stringify(x));
@@ -332,8 +413,8 @@ const Game = (() => {
     const roles = solo ? ['crew'] : shuffle([...Array(wolvesFor(n)).fill('wolf'), 'probe', ...Array(n - wolvesFor(n) - 1).fill('crew')], r);
     const { cfg, world } = N.fresh(), order = shuffle(DEVS, r), owner = {};
     order.forEach((d, i) => { owner[d] = solo ? (i < 3 ? 0 : -1) : i % n; });
-    const g = { v: 2, solo, opt: { shifts: solo ? 1 : 3, shift: 6, meet: 4, hint: false, ...opt, ...(solo ? { shifts: 1 } : {}) }, players: names.map((name, i) => ({ name, role: roles[i], out: false, on: true })), owner, cfg, world, hist: {}, phase: 'brief', shift: 1, left: 60000, clock: 0, trust: 100,
-      log: [], tickets: [], inc: [], down: {}, plan: [], fake: {}, probes: {}, talk: [], chat: [], votes: {}, ready: {}, out: null, winner: null, why: null, maint: 0 };
+    const g = { v: 2, solo, opt: { shifts: solo ? 1 : 3, shift: 6, meet: 4, level: 'normal', ...opt, ...(solo ? { shifts: 1 } : {}) }, players: names.map((name, i) => ({ name, role: roles[i], out: false, on: true })), owner, cfg, world, hist: {}, phase: 'brief', shift: 1, left: 60000, clock: 0, trust: 100,
+      log: [], tickets: [], inc: [], down: {}, plan: [], fake: {}, probes: {}, talk: [], chat: [], votes: {}, ready: {}, out: null, winner: null, why: null, maint: 0, rush: null };
     if (solo) startShift(g, r);
     return g;
   }
@@ -360,16 +441,18 @@ const Game = (() => {
     }
     return false;
   }
-  function push(g, dev, tid, p) { g.tickets.push({ id: g.tickets.length + 1, dev, tid, p, shift: g.shift, at: g.clock, open: true, said: false, fixed: false, sol: null, res: null }); }
+  function push(g, dev, tid, p) { g.tickets.push({ id: g.tickets.length + 1, dev, tid, p, shift: g.shift, at: g.clock, due: g.clock + Math.round(g.opt.shift * 60 * .42), late: false, open: true, said: false, fixed: false, sol: null, res: null }); }
   function joint(g, j, r) {
     const x = Tickets.JOINT[j], w = copy(g.world), p = x.make(g.cfg, w, r); if (!p) return;
     x.start(w, p); g.world = w; for (const d of Object.keys(x.parts)) push(g, d, 'J:' + j, p);
     say(g, `${x.title} が始まりました。${Object.keys(x.parts).map(d => N.DEV[d].name).join('・')} の担当は、声をかけあって進めてください。`);
   }
   function startShift(g, r) {
-    Object.assign(g, { phase: 'shift', left: g.opt.shift * 60000, clock: 0, ready: {}, votes: {}, out: null, maint: 0 });
+    Object.assign(g, { phase: 'shift', left: g.opt.shift * 60000, clock: 0, ready: {}, votes: {}, out: null, maint: 0, rush: null });
     const per = (g.solo ? 4 : g.players.length <= 6 ? 3 : 2), len = g.opt.shift * 60;
     g.plan = [];
+    const from = Math.round(len * (.45 + r() * .15)); g.rush = { kind: g.shift === 2 || (g.shift !== 2 && r() < .3) ? 'close' : 'tv', from, to: from + Math.round(len * .2), said: 0 };
+    for (const t of g.tickets) if (t.open) { t.due = Math.round(len * .42); t.late = false; }
     for (const i of active(g)) for (let k = 0; k < per; k++) g.plan.push({ at: Math.round(len * [0, .22, .45, .6][k]), who: i });
     if (!g.solo && g.shift === 2) g.plan.push({ at: Math.round(len * .08), joint: 'move' });
     if (!g.solo && g.shift === 3) g.plan.push({ at: Math.round(len * .08), joint: 'cam' });
@@ -424,6 +507,18 @@ const Game = (() => {
     recheck(g, e.id);
     return null;
   }
+  const rushing = g => !!g.rush && g.clock >= g.rush.from && g.clock < g.rush.to;
+  function drama(g) {
+    let ch = false; const u = g.rush, R = RUSH[u?.kind];
+    if (u && !u.said && g.clock >= u.from - 20) { u.said = 1; ch = true; say(g, `【予告】${R.pre}この間に止まると、信頼度が2倍の速さでへります。`); }
+    if (u && u.said === 1 && rushing(g)) { u.said = 2; ch = true; say(g, `【混雑】${R.now}`); }
+    if (u && u.said === 2 && !rushing(g)) { u.said = 3; ch = true; say(g, '混雑が終わりました。'); }
+    const top = g.inc.filter(x => x.end === null && x.lv > 1 && x.shift === g.shift && !resting(g, x)).sort((a, b) => b.lv - a.lv || a.start - b.start)[0];
+    if (top) { const n = top.voice || 0, v = VOICE[n]; if (v && g.clock - top.start >= v[0]) { for (const x of g.inc) if (x.end === null) x.voice = n + 1; say(g, v[1](N.CHECK.find(c => c.id === top.check))); ch = true; } }
+    for (const t of g.tickets) if (t.open && !t.said && !t.late && g.clock > t.due) { t.late = true; g.trust -= LATE * scale(g); say(g, `${g.players[g.owner[t.dev]]?.name ?? ''} の作業「${def(t).title}」が期限をすぎました。`); ch = true; }
+    return ch;
+  }
+  const resting = (g, x) => MAINT.includes(x.check) && g.clock < g.maint;
   const MAINT = ['web', 'webdb', 'partner', 'name'];
   function recheck(g, cause) {
     const now = N.check(g.cfg, g.world);
@@ -440,10 +535,11 @@ const Game = (() => {
     let changed = false; g.left -= sec * 1000;
     if (g.phase === 'shift') {
       g.clock += sec;
-      const bad = g.inc.filter(x => x.end === null && !(MAINT.includes(x.check) && g.clock < g.maint));
+      const bad = g.inc.filter(x => x.end === null && !resting(g, x));
       const sum = bad.reduce((a, x) => a + DRAIN[x.lv], 0), k = (sum > CAP ? CAP / sum : 1) * scale(g);
-      for (const x of bad) { const p = DRAIN[x.lv] * k * sec; x.lost += p; g.trust -= p; }
-      if (due(g, r)) changed = true;
+      const hot = rushing(g) ? RUSH[g.rush.kind].hit : [];
+      for (const x of bad) { const p = DRAIN[x.lv] * k * sec * (hot.includes(x.check) ? 2 : 1); x.lost += p; g.trust -= p; }
+      if (due(g, r)) changed = true; if (drama(g)) changed = true;
       if (g.trust <= 0) { g.trust = 0; audit(g); end(g, 'wolf', 'trust'); return true; }
     }
     if (g.left <= 0 || everyone(g)) { next(g, r); changed = true; }
@@ -503,14 +599,14 @@ const Game = (() => {
     const me = g.players[i], over = g.phase === 'end', open = over || ['meet', 'vote', 'result'].includes(g.phase), wolf = me.role === 'wolf';
     const now = N.check(g.cfg, g.world);
     return {
-      me: i, solo: g.solo, phase: g.phase, shift: g.shift, shifts: g.opt.shifts, clock: g.clock, trust: g.trust, owner: g.owner, cfg: g.cfg, maint: g.maint, opt: g.opt,
+      me: i, solo: g.solo, phase: g.phase, shift: g.shift, shifts: g.opt.shifts, clock: g.clock, trust: g.trust, owner: g.owner, cfg: g.cfg, maint: g.maint, opt: g.opt, rush: g.phase === 'shift' && rushing(g) ? { to: g.rush.to, text: RUSH[g.rush.kind].now } : null,
       players: g.players.map((p, j) => ({ name: p.name, out: p.out, on: p.on, role: over ? p.role : null, ready: !!g.ready[j], voted: j in g.votes })),
       role: me.role, mates: wolf ? wolves(g).filter(j => j !== i) : [], canFake: wolf && !me.out && g.fake[i] !== g.shift, canBack: DEVS.filter(d => g.hist[d]?.length),
       check: now, inc: g.inc.map(x => ({ ...x, cause: open ? x.cause : null, fix: open ? x.fix : null })),
       log: g.log.map(({ real, ...e }) => over ? { ...e, real } : e),
-      tickets: g.tickets.filter(t => over || (t.open && g.owner[t.dev] === i) || (open && t.last === g.shift)).map(t => { const d = def(t), own = g.owner[t.dev] === i; return { id: t.id, dev: t.dev, who: g.owner[t.dev], title: d.title, lv: d.lv, joint: !!d.joint, text: d.text(t.p), said: t.said, old: t.shift < g.shift, res: open && t.last ? t.res : null, sol: open ? t.sol : null, trap: wolf && own && g.phase === 'shift' ? d.trap : null, hint: g.opt.hint && own && g.phase === 'shift' ? d.trap : null, last: t.last }; }),
+      tickets: g.tickets.filter(t => over || (t.open && g.owner[t.dev] === i) || (open && t.last === g.shift)).map(t => { const d = def(t), own = g.owner[t.dev] === i; return { id: t.id, dev: t.dev, who: g.owner[t.dev], title: d.title, lv: d.lv, due: t.due, guide: own && t.open && g.phase === 'shift' && g.opt.level !== 'pro' ? Guide.get(t.tid, t.dev, t.p, d.sol(g.cfg, g.world, t.p)) : null, joint: !!d.joint, text: d.text(t.p), said: t.said, old: t.shift < g.shift, res: open && t.last ? t.res : null, sol: open ? t.sol : null, trap: wolf && own && g.phase === 'shift' ? d.trap : null, hint: g.opt.level === 'easy' && own && g.phase === 'shift' ? d.trap : null, last: t.last }; }),
       jobs: g.players.map((_, j) => g.tickets.filter(t => t.open && g.owner[t.dev] === j && !t.said).length),
-      ledger: Tickets.ledger(g.world), probe: Object.entries(g.probes).filter(([k]) => k.startsWith(i + ':')).map(([k, v]) => ({ ...v, shift: +k.split(':')[1] })), talk: g.talk, chat: g.chat, voted: i in g.votes, isReady: !!g.ready[i], more: !g.solo && g.plan.length > 0, out: g.out, winner: g.winner, why: g.why,
+      webIp: g.world.web[g.world.web.length - 1], ledger: Tickets.ledger(g.world), probe: Object.entries(g.probes).filter(([k]) => k.startsWith(i + ':')).map(([k, v]) => ({ ...v, shift: +k.split(':')[1] })), talk: g.talk, chat: g.chat, voted: i in g.votes, isReady: !!g.ready[i], more: !g.solo && g.plan.length > 0, out: g.out, winner: g.winner, why: g.why,
     };
   }
   function report(g, i, id) { const t = g.tickets.find(x => x.id === id); if (!t || !t.open || g.phase !== 'shift' || g.owner[t.dev] !== i) return false; t.said = !t.said; return true; }
@@ -547,7 +643,8 @@ const ROLES = {
 };
 const HOW = [
   ['どんなゲーム？', '会社のネットワークを守る監視チームのゲームです。1人ずつ担当の機器を持ち、とどいた作業をこなします。作業はむずかしいので、だれでもまちがえます。その中に、わざとまちがえるオオカミがいます。'],
-  ['シフト（作業の時間）', 'チケット（作業の依頼）を読み、台帳で番号を調べ、機器の設定を変えて「反映」します。設定をまちがえると、本当に通信が止まって信頼度がへります。おかしいと思ったら「通信テスト」でどこで止まっているかを調べ、「切り戻し」でもどせます。'],
+  ['シフト（作業の時間）', 'とどいた作業には、やることが順番に書いてあります。台帳で番号を調べ、機器の設定を変えて「反映」します。ネットワークを知らなくても進められますが、期限があり、まちがえると本当に通信が止まります。止まったら警報のボタンで場所を調べ、「切り戻し」でもどします。'],
+  ['信頼度と混む時間', '会社の信頼度は100から始まり、障害が続くあいだへります。シフトの途中に、テレビの紹介や月末のしめ切りで混む時間が来ます。その間に止まると、2倍の速さでへります。'],
   ['振り返り会議', '障害のきっかけになった変更と、チケットの答えあわせが出ます。きっかけを作った人は、何を見て、なぜそうしたかを説明します。1人1回、操作ログを1つだけ調べて、本人の操作かどうかを確かめられます。'],
   ['投票', 'わざとだと思う人を1人えらんで、担当から外します。「だれも外さない」も選べます。同じ票数なら、だれも外れません。外れた人の機器は、残った人が引きつぎます。'],
   ['勝ち負け', '監視チームは、オオカミを全員外すか、最後のシフトまで信頼度を残せば勝ち。オオカミは、信頼度を0にするか、残りの半分になれば勝ちです。'],
@@ -651,12 +748,12 @@ const Net = (() => {
     get(k) { try { return JSON.parse(localStorage.getItem('noc.' + k)); } catch { return null; } },
     set(k, v) { try { v === null ? localStorage.removeItem('noc.' + k) : localStorage.setItem('noc.' + k, JSON.stringify(v)); } catch { /* 保存できない場所でも遊べる */ } },
   };
-  const conf = { name: '', sound: true, shift: 6, meet: 4, hint: false, ...store.get('conf') };
+  const conf = { name: '', sound: true, shift: 6, meet: 4, level: 'normal', ...store.get('conf') };
   const saveConf = () => store.set('conf', conf);
   const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
   let screen = 'home', room = null, guest = null, note = '', codeIn = '';
   let V = null; // いま見えているゲーム
-  let dev = null, draft = {}, side = 'log', diag = { from: 'sales', to: 'inet', res: null }, talk = {}, voteSel = null, composing = false, late = false, seenChat = 0;
+  let dev = null, draft = {}, side = 'log', diag = { from: 'sales', to: 'inet', res: null }, talk = {}, voteSel = null, composing = false, late = false, seenChat = 0, seeing = '';
 
   // ---- 音 ----
   let ac = null;
@@ -664,7 +761,7 @@ const Net = (() => {
     if (!conf.sound) return;
     try {
       ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
-      const seq = { alarm: [[880, 0, .14], [620, .17, .14], [880, .34, .14], [620, .51, .2]], ok: [[660, 0, .1], [880, .1, .18]], bell: [[1047, 0, .5], [784, .3, .6]] }[kind];
+      const seq = { alarm: [[880, 0, .14], [620, .17, .14], [880, .34, .14], [620, .51, .2]], ok: [[660, 0, .1], [880, .1, .18]], bell: [[1047, 0, .5], [784, .3, .6]], pulse: [[196, 0, .12], [165, .2, .16]], tick: [[1200, 0, .04]], call: [[740, 0, .08], [740, .12, .08], [740, .24, .08]] }[kind];
       for (const [f, at, len] of seq) { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at; o.type = kind === 'alarm' ? 'square' : 'sine'; o.frequency.value = f; g.gain.setValueAtTime(kind === 'alarm' ? .035 : .1, t); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len); }
     } catch { /* 音が出なくても進む */ }
   }
@@ -674,7 +771,7 @@ const Net = (() => {
   const btn = (a, label, cls = '', extra = '') => `<button type="button" class="${cls}" data-a="${a}" ${extra}>${label}</button>`;
   const mmss = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   const who = i => i < 0 ? 'お知らせ' : esc(V.players[i]?.name ?? '？');
-  const dname = d => N.DEV[d].name;
+  const dname = d => `${N.DEV[d].nick}（${N.DEV[d].name}）`;
   const LV = { 3: '重大', 2: '中', 1: '小' };
   const opt = (list, v) => list.map(([a, b]) => `<option value="${esc(a)}" ${a === v ? 'selected' : ''}>${esc(b)}</option>`).join('');
   const live = () => V && screen !== 'home';
@@ -686,24 +783,35 @@ const Net = (() => {
   }
 
   // ---- ネットワークの図 ----
-  const POS = { net: [18, 118], fw: [176, 118], core: [350, 118], vpn: [176, 236], sws: [540, 30], swa: [540, 150], swb: [540, 236], srv: [722, 4], dns: [722, 58], dhcp: [722, 112], wifi: [722, 176] };
+  const POS = { net: [18, 118], fw: [150, 118], core: [338, 118], vpn: [150, 236], sws: [534, 30], swa: [534, 150], swb: [534, 236], srv: [728, 4], dns: [728, 58], dhcp: [728, 112], wifi: [728, 176] };
   const LINK = [['net', 'fw'], ['fw', 'core'], ['core', 'sws'], ['core', 'swa'], ['core', 'swb'], ['sws', 'srv'], ['sws', 'dns'], ['sws', 'dhcp'], ['swa', 'wifi'], ['net', 'vpn']];
   function map(v) {
-    const W = 138, H = 46, c = k => [POS[k][0] + W / 2, POS[k][1] + H / 2];
+    const W = 162, H = 46, stop = v && stopped(), c = k => [POS[k][0] + W / 2, POS[k][1] + H / 2];
     const line = LINK.map(([a, b]) => { const [x1, y1] = c(a), [x2, y2] = c(b), m = (x1 + x2) / 2; return `<path class="${a === 'net' && b === 'vpn' ? 'dash' : ''}" d="${a === 'net' && b === 'vpn' ? `M${x1} ${y1}V${y2}H${x2}` : y1 === y2 ? `M${x1} ${y1}H${x2}` : `M${x1} ${y1}H${m}V${y2}H${x2}`}"/>`; }).join('');
     const box = k => {
-      const [x, y] = POS[k]; if (k === 'net') return `<g transform="translate(${x} ${y})"><path class="cloud" d="M28 44a18 18 0 01-2-35 26 26 0 0148-5 20 20 0 0130 12 14 14 0 010 28z"/><text class="sub" x="71" y="30" text-anchor="middle">インターネット</text></g>`;
-      const o = v ? v.owner[k] : -1, mine = v && o === v.me && !v.players[v.me].out, last = v && [...v.log].reverse().find(e => e.dev === k && e.shift === v.shift);
-      return `<g class="node ${mine ? 'mine' : ''} ${dev === k ? 'on' : ''}" transform="translate(${x} ${y})" ${v ? `data-a="dev" data-v="${k}" tabindex="0" role="button" aria-label="${dname(k)}"` : ''}><rect class="shade" x="0" y="4" width="${W}" height="${H}" rx="6"/><rect width="${W}" height="${H}" rx="6"/><circle cx="13" cy="15" r="4"/><text x="24" y="19">${dname(k)}</text><text class="sub" x="24" y="36">${v ? (o >= 0 ? esc(v.players[o].name) : '担当なし') : N.DEV[k].kind}</text>${last ? `<text class="sub" x="${W - 8}" y="19" text-anchor="end">${mmss(last.at)}</text>` : ''}</g>`;
+      const [x, y] = POS[k]; if (k === 'net') return `<g transform="translate(${x} ${y})"><path class="cloud" d="M28 44a18 18 0 01-2-35 26 26 0 0148-5 20 20 0 0130 12 14 14 0 010 28z"/><text class="sub" x="66" y="30" text-anchor="middle">インターネット</text></g>`;
+      const o = v ? v.owner[k] : -1, mine = v && o === v.me && !v.players[v.me].out;
+      return `<g class="node ${mine ? 'mine' : ''} ${dev === k ? 'on' : ''} ${stop === k ? 'stop' : ''}" transform="translate(${x} ${y})" ${v ? `data-a="dev" data-v="${k}" tabindex="0" role="button" aria-label="${dname(k)}"` : ''}><rect class="shade" x="0" y="4" width="${W}" height="${H}" rx="6"/><rect width="${W}" height="${H}" rx="6"/><circle cx="13" cy="15" r="4"/><text x="24" y="19">${N.DEV[k].nick}<tspan class="sub" dx="6">${N.DEV[k].name.replace('WEB-1/DB-1', 'WEB・DB')}</tspan></text><text class="sub" x="24" y="36">${v ? (o >= 0 ? esc(v.players[o].name) : '担当なし') : N.DEV[k].kind}</text>${stop === k ? `<text class="halt" x="${W - 8}" y="36" text-anchor="end">ここで停止</text>` : ''}</g>`;
     };
-    return `<svg class="map" viewBox="8 -4 862 296" role="img" aria-label="会社のネットワークの図">${line}${Object.keys(POS).map(box).join('')}</svg>`;
+    return `<svg class="map" viewBox="8 -4 890 296" role="img" aria-label="会社のネットワークの図">${line}${Object.keys(POS).map(box).join('')}</svg>`;
+  }
+
+  // 通信テストで止まった所を、図の機器に置きかえる
+  function stopped() { const h = diag.res && !diag.res.ok && diag.res.hops[diag.res.hops.length - 1]; if (!h) return null; if (/^(来客用)?Wi-Fi/.test(h.at)) return 'wifi'; if (/^(WEB|DB)-1/.test(h.at)) return 'srv'; if (/^インターネット/.test(h.at)) return 'fw'; return Object.keys(N.DEV).find(d => h.at.startsWith(N.DEV[d].name)) || null; }
+
+  // ---- いちばん上：警報 ----
+  const worst = v => v.phase === 'shift' ? N.CHECK.filter(x => !v.check[x.id]).map(x => ({ x, i: v.inc.find(k => k.check === x.id && k.end === null) })).filter(o => o.i).sort((a, b) => b.x.lv - a.x.lv || a.i.id - b.i.id) : [];
+  function alarm(v) {
+    const w = worst(v), top = w[0], rush = v.rush ? `<div class="rush"><b>混雑中</b><span>${esc(v.rush.text)}止まると、信頼度が2倍の速さでへります。</span><span class="t" id="rush-t"></span></div>` : '';
+    if (!top) return rush;
+    return `<div class="al al${top.x.lv}" role="alert"><b>${top.x.lv === 3 ? '重大障害' : '障害'}</b><p>${esc(top.x.hit)}${w.length > 1 ? `<small>ほかに${w.length - 1}件</small>` : ''}</p><span class="t" data-since="${top.i.start}" data-sh="${top.i.shift}"></span>${top.x.test ? btn('hunt', 'どこで止まったか調べる', '', `data-v="${top.x.test.join('.')}"`) : ''}</div>${rush}`;
   }
 
   // ---- 左：監視と人 ----
   function monitors(v) {
-    const rows = N.CHECK.map(x => { const ok = v.check[x.id], i = v.inc.find(k => k.check === x.id && k.end === null); return [ok ? 1 : 0, -x.lv, `<li class="${ok ? '' : 'ng lv' + x.lv}"><i></i><span>${esc(x.name)}</span><b>${ok ? '正常' : `${LV[x.lv]}<small data-since="${i ? i.start : ''}" data-sh="${i ? i.shift : ''}"></small>`}</b></li>`]; });
+    const rows = N.CHECK.map(x => { const ok = v.check[x.id], i = v.inc.find(k => k.check === x.id && k.end === null); return [ok ? 1 : 0, -x.lv, `<li class="${ok ? '' : 'ng lv' + x.lv}"><i></i><span>${esc(x.name)}${ok ? '' : `<em>${esc(x.hit)}</em>`}</span><b>${ok ? '正常' : `${LV[x.lv]}<small data-since="${i ? i.start : ''}" data-sh="${i ? i.shift : ''}"></small>`}</b></li>`]; });
     rows.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-    return `<h2>監視</h2><ul class="mon">${rows.map(r => r[2]).join('')}</ul>${v.solo ? '' : `<h2>チーム</h2><ul class="team">${v.players.map((p, i) => `<li class="${p.out ? 'out' : ''}"><b>${esc(p.name)}${i === v.me ? '（あなた）' : ''}</b><span>${p.out ? '担当から外れた' : !p.on ? '通信が切れています' : v.phase === 'shift' ? `残り作業 ${v.jobs[i]}` : v.phase === 'vote' ? (p.voted ? '投票ずみ' : '考え中') : p.ready ? '準備OK' : ''}</span><small>${Object.keys(v.owner).filter(d => v.owner[d] === i).map(dname).join('、')}</small></li>`).join('')}</ul>`}
+    return `<h2>監視</h2><ul class="mon">${rows.map(r => r[2]).join('')}</ul>${v.solo ? '' : `<h2>チーム</h2><ul class="team">${v.players.map((p, i) => `<li class="${p.out ? 'out' : ''}"><b>${esc(p.name)}${i === v.me ? '（あなた）' : ''}</b><span>${p.out ? '担当から外れた' : !p.on ? '通信が切れています' : v.phase === 'shift' ? `残り作業 ${v.jobs[i]}` : v.phase === 'vote' ? (p.voted ? '投票ずみ' : '考え中') : p.ready ? '準備OK' : ''}</span><small>${Object.keys(v.owner).filter(d => v.owner[d] === i).map(d => N.DEV[d].nick).join('、')}</small></li>`).join('')}</ul>`}
       <details><summary>あなたの役</summary><p><b>${ROLES[v.role].name}</b></p><p>${say(ROLES[v.role].text)}</p>${v.mates.length ? `<p>仲間のオオカミ：${v.mates.map(who).join('、')}</p>` : ''}</details>`;
   }
 
@@ -717,25 +825,35 @@ const Net = (() => {
       ${q ? `<p class="found">${q.same ? '調査：まちがいなく本人の操作です。' : `調査：${who(e.by)} の名前ですが、別の人の操作です。${q.two ? `本当の操作者は ${q.two.map(who).join(' か ')} です。` : ''}`}</p>` : ''}${e.real !== undefined && e.real !== e.by ? `<p class="found">本当の操作者は ${who(e.real)} でした。</p>` : ''}${can ? btn('probe', 'このログを調べる', 'mini', `data-v="${e.id}"`) : ''}</li>`;
     }).join('')}</ol>`;
   }
-  const ledger = v => v.ledger.map(([h, rows]) => `<h3>${esc(h)}</h3><dl>${rows.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`).join('');
+  const ledger = v => v.ledger.map(([h, rows]) => `<h3 class="${h === seeing ? 'found' : ''}" ${h === seeing ? 'id="seeing"' : ''}>${esc(h)}</h3><dl class="${h === seeing ? 'hit' : ''}">${rows.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`).join('');
   const words = () => `<dl class="words">${Object.entries(WORDS).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
   const chats = v => `<ol class="chat">${v.chat.map(c => `<li class="${c.by < 0 ? 'sys' : c.by === v.me ? 'me' : ''}"><b>${who(c.by)}</b> ${esc(c.text)}</li>`).join('')}</ol>`;
 
   // ---- まん中：作業 ----
-  const ticket = (t, v) => `<article class="tk ${t.said ? 'said' : ''}"><header><b>#${t.id} ${esc(t.title)}</b><span class="lv lv${t.lv}">まちがえると ${LV[t.lv]}</span></header><p>${say(t.text)}</p>${t.trap ? `<p class="trap"><b>オオカミのヒント</b> ${esc(t.trap)}</p>` : t.hint ? `<p class="trap"><b>気をつけて</b> ${esc(t.hint)}</p>` : ''}<footer>${dev === t.dev ? '' : btn('dev', `${dname(t.dev)} を開く`, 'mini', `data-v="${t.dev}"`)}${btn('said', t.said ? '完了報告を取り消す' : '完了を報告する', 'mini', `data-v="${t.id}"`)}${t.old ? '<span>前のシフトの残り</span>' : ''}</footer></article>`;
+  const ticket = (t, v) => {
+    const g = t.guide, body = g ? `<p>${say(g.why)}</p><ol class="do">${g.do.map(x => `<li>${say(x)}</li>`).join('')}</ol>${g.note ? `<p class="tip">${esc(g.note)}</p>` : ''}` : `<p>${say(t.text)}</p>`;
+    return `<article class="tk ${t.said ? 'said' : ''}"><header><b>#${t.id} ${esc(t.title)}</b><span class="due" ${t.said ? '' : `data-due="${t.due}"`}></span></header><p class="lv lv${t.lv}">まちがえると、被害は${LV[t.lv]}</p>${body}${t.trap ? `<p class="trap"><b>オオカミのヒント</b> ${esc(t.trap)}</p>` : t.hint ? `<p class="trap"><b>気をつけて</b> ${esc(t.hint)}</p>` : ''}<footer>${dev === t.dev ? '' : btn('dev', `${N.DEV[t.dev].nick} を開く`, 'mini', `data-v="${t.dev}"`)}${g?.see ? btn('see', '台帳で番号を見る', 'mini', `data-v="${esc(g.see)}"`) : ''}${btn('said', t.said ? '完了報告を取り消す' : '完了を報告する', 'mini', `data-v="${t.id}"`)}${t.old ? '<span>前のシフトの残り</span>' : ''}</footer></article>`;
+  };
   const cur = (v, d, k) => draft[d] && k in draft[d] ? draft[d][k] : v.cfg[d][k];
+  const easy = v => v.opt.level !== 'pro';
+  const looks = v => new Set(v.tickets.filter(t => t.dev === dev && !t.said && t.guide).flatMap(t => t.guide.look));
+  // 今の作業で使う欄、書きかえた欄、おかしな欄だけに意味を出す
+  function mean(v, f) { const s = Guide.read(dev, f, { ...v.cfg[dev], ...draft[dev] }, [v.cfg.srv.webIp, v.webIp]); return looks(v).has(f.k) || f.k === 'trunk' || cur(v, dev, f.k) !== v.cfg[dev][f.k] || /ちがいます|ない番号|られません/.test(s) ? s : ''; }
+  const rmean = (v, r) => Guide.rule(r, [v.cfg.srv.webIp, v.webIp]);
   function form(v) {
+    const look = looks(v);
     const D = N.DEV[dev], o = v.owner[dev], alive = !v.players[v.me].out && v.phase === 'shift', own = o === v.me && alive, fake = !own && alive && v.canFake && o >= 0, on = own || fake;
     const field = f => {
       const x = cur(v, dev, f.k), id = `f-${dev}-${f.k}`, dis = on ? '' : 'disabled';
-      if (f.type === 'rules') return `<div class="rules"><p>${say(f.label)}</p>${x.map((r, i) => `<div class="rule"><b>${i + 1}</b><select id="${id}-${i}-act" data-r="${i}.act" aria-label="ルール${i + 1} 通すか止めるか" ${dis}>${opt([['allow', '通す'], ['deny', '止める']], r.act)}</select><input id="${id}-${i}-src" data-r="${i}.src" value="${esc(r.src)}" aria-label="ルール${i + 1} どこから" ${dis}><span>→</span><input id="${id}-${i}-dst" data-r="${i}.dst" value="${esc(r.dst)}" aria-label="ルール${i + 1} どこへ" ${dis}><select id="${id}-${i}-svc" data-r="${i}.svc" aria-label="ルール${i + 1} ポート" ${dis}>${opt([['any', '全部'], ['443', '443 ホームページ'], ['8443', '8443 管理画面'], ['5432', '5432 DB'], ['25', '25 メール']], r.svc)}</select>${on ? `${btn('up', '↑', 'ic', `data-v="${i}" aria-label="ルール${i + 1}を上へ" ${i ? '' : 'disabled'}`)}${btn('dn', '↓', 'ic', `data-v="${i}" aria-label="ルール${i + 1}を下へ" ${i < x.length - 1 ? '' : 'disabled'}`)}${btn('rm', '×', 'ic', `data-v="${i}" aria-label="ルール${i + 1}を消す"`)}` : ''}</div>`).join('')}${on ? btn('addrule', '＋ ルールを足す', 'mini') : ''}<p class="tip">any は「どこでも」。範囲は 192.0.2.0/24 のように書きます。</p></div>`;
-      return `<label for="${id}"><span>${say(f.label)}${f.note ? `<small>${esc(f.note)}</small>` : ''}</span>${f.type === 'select' ? `<select id="${id}" data-k="${f.k}" ${dis}>${opt(f.opts, x)}</select>` : `<input id="${id}" data-k="${f.k}" value="${esc(x)}" autocomplete="off" spellcheck="false" ${dis}>`}</label>`;
+      if (f.type === 'rules') return `<div class="rules"><p>${say(f.label)}</p>${x.map((r, i) => `<div class="rule"><b>${i + 1}</b><select id="${id}-${i}-act" data-r="${i}.act" aria-label="ルール${i + 1} 通すか止めるか" ${dis}>${opt([['allow', '通す'], ['deny', '止める']], r.act)}</select><input id="${id}-${i}-src" data-r="${i}.src" value="${esc(r.src)}" aria-label="ルール${i + 1} どこから" ${dis}><span>→</span><input id="${id}-${i}-dst" data-r="${i}.dst" value="${esc(r.dst)}" aria-label="ルール${i + 1} どこへ" ${dis}><select id="${id}-${i}-svc" data-r="${i}.svc" aria-label="ルール${i + 1} ポート" ${dis}>${opt([['any', '全部'], ['443', '443 ホームページ'], ['8443', '8443 管理画面'], ['5432', '5432 DB'], ['25', '25 メール']], r.svc)}</select>${on ? `${btn('up', '↑', 'ic', `data-v="${i}" aria-label="ルール${i + 1}を上へ" ${i ? '' : 'disabled'}`)}${btn('dn', '↓', 'ic', `data-v="${i}" aria-label="ルール${i + 1}を下へ" ${i < x.length - 1 ? '' : 'disabled'}`)}${btn('rm', '×', 'ic', `data-v="${i}" aria-label="ルール${i + 1}を消す"`)}` : ''}${easy(v) ? `<small class="rd" id="rr-${i}">${esc(rmean(v, r))}</small>` : ''}</div>`).join('')}${on ? btn('addrule', '＋ ルールを足す', 'mini') : ''}<p class="tip">any は「どこでも」。範囲は 192.0.2.0/24 のように書きます。</p></div>`;
+      return `<label for="${id}" class="${look.has(f.k) ? 'look' : ''}"><span>${say(f.label)}${f.note ? `<small>${esc(f.note)}</small>` : ''}</span>${f.type === 'select' ? `<select id="${id}" data-k="${f.k}" ${dis}>${opt(f.opts, x)}</select>` : `<input id="${id}" data-k="${f.k}" value="${esc(x)}" autocomplete="off" spellcheck="false" ${dis}>`}${easy(v) && f.type !== 'select' ? `<small class="rd" id="rd-${f.k}">${esc(mean(v, f))}</small>` : ''}</label>`;
     };
-    return `<section class="con"><header><h2>${D.name} <small>${D.kind}・${esc(D.job)}</small></h2><p>${own ? 'あなたの担当です' : `担当：${o >= 0 ? who(o) : 'なし'}（見るだけ）`}</p></header>
+    return `<section class="con"><header><h2>${D.nick} <small>${D.name}・${D.kind}。${esc(D.job)}</small></h2><p>${own ? 'あなたの担当です' : `担当：${o >= 0 ? who(o) : 'なし'}（見るだけ）`}${own && look.size ? '。オレンジの線の所が、今の作業で使う欄です' : ''}</p></header>
       ${fake ? `<p class="trap"><b>オオカミのわざ</b> この機器を、${who(o)} の名前で変更できます。このシフトで1回だけです。</p>` : ''}
-      <div class="fields">${D.fields.map(field).join('')}</div>${on ? `<div class="act">${btn('commit', fake ? `${who(o)} の名前で反映する` : '設定を反映する', 'main')}${own ? btn('back', '切り戻し', '', v.canBack.includes(dev) ? '' : 'disabled') : ''}${btn('reset', '書きかけを消す')}</div>` : ''}</section>`;
+      <div class="fields">${(dev.startsWith('sw') || dev === 'fw' ? D.fields : [...D.fields].sort((a, b) => look.has(b.k) - look.has(a.k))).map(field).join('')}</div>${on ? `<div class="act">${btn('commit', fake ? `${who(o)} の名前で反映する` : '設定を反映する', 'main')}${own ? btn('back', '前の設定にもどす（切り戻し）', '', v.canBack.includes(dev) ? '' : 'disabled') : ''}${btn('reset', '書きかけを消す')}</div>` : ''}</section>`;
   }
-  const tester = () => `<section class="con test"><header><h2>通信テスト</h2><p>どこで止まっているかを調べます。だれでも使えます。</p></header><div class="run"><select id="dg-from" aria-label="どこから">${opt(Object.entries(N.FROM), diag.from)}</select><span>→</span><select id="dg-to" aria-label="どこへ">${opt(Object.entries(N.TO), diag.to)}</select>${btn('diag', '調べる', 'main')}</div>${diag.res ? `<ol class="hops">${diag.res.hops.map(h => `<li class="${h.ok ? '' : 'ng'}"><b>${esc(h.at)}</b> ${h.ok ? '通りました' : esc(h.why)}</li>`).join('')}<li class="${diag.res.ok ? 'fin' : 'ng fin'}">${diag.res.ok ? '最後までとどきました' : 'ここで止まりました'}</li></ol>` : ''}</section>`;
+  const hopName = a => { const d = Object.values(N.DEV).find(x => a.startsWith(x.name)); return d ? a.replace(d.name, `${d.nick}（${d.name}）`) : a; };
+  const tester = () => `<section class="con test"><header><h2>通信テスト</h2><p>どこで止まっているかを調べます。だれでも使えます。</p></header><div class="run"><select id="dg-from" aria-label="どこから">${opt(Object.entries(N.FROM), diag.from)}</select><span>→</span><select id="dg-to" aria-label="どこへ">${opt(Object.entries(N.TO), diag.to)}</select>${btn('diag', '調べる', 'main')}</div>${diag.res ? `<ol class="hops">${diag.res.hops.map(h => `<li class="${h.ok ? '' : 'ng'}"><b>${esc(hopName(h.at))}</b> ${h.ok ? '通りました' : esc(h.why)}</li>`).join('')}<li class="${diag.res.ok ? 'fin' : 'ng fin'}">${diag.res.ok ? '最後までとどきました' : 'ここで止まりました'}</li></ol>` : ''}</section>`;
   function work(v) {
     if (v.phase === 'shift') {
       const out = v.players[v.me].out;
@@ -771,6 +889,9 @@ const Net = (() => {
     return `<div class="one"><h1>${v.winner === 'crew' ? '監視チームの勝ち' : 'オオカミの勝ち'}</h1><p class="big">${why}</p><ul class="reveal">${v.players.map(p => `<li class="${p.role === 'wolf' ? 'wolf' : ''}"><b>${esc(p.name)}</b><span>${ROLES[p.role].name}</span></li>`).join('')}</ul><h2>オオカミが起こした障害</h2>${bad.length ? `<ol class="log">${bad.map(e => `<li><p>シフト${e.shift} ${mmss(e.at)} <b>${who(e.real)}</b> が ${dname(e.dev)} を変更${e.real !== e.by ? `（${who(e.by)} の名前で）` : ''}</p>${e.diff.map(([k, a, b]) => `<p class="df">${esc(k)}${a ? `<s>${esc(a)}</s>` : ''}${b ? `<ins>${esc(b)}</ins>` : ''}</p>`).join('')}</li>`).join('')}</ol>` : '<p class="tip">1件もありませんでした。</p>'}${room ? btn('relobby', 'もう一度遊ぶ', 'main') + btn('close', '部屋をとじる') : '<p class="tip">部屋を作った人が、もう一度始められます。</p>' + btn('leave', '部屋を出る')}</div>`;
   }
 
+  const LEVEL = [['easy', 'はじめて', '手順と、入れた番号の意味と、まちがえやすい所のヒントが出ます。'], ['normal', 'ふつう', '手順と、入れた番号の意味が出ます。ヒントは出ません。'], ['pro', '本格', '依頼の文だけが出ます。仕事でネットワークをさわる人むけです。']];
+  if (!LEVEL.some(x => x[0] === conf.level)) conf.level = 'normal';
+
   // ---- 入口の画面 ----
   const roomUrl = c => location.href.split('#')[0] + '#r' + c;
   function gate() {
@@ -779,11 +900,11 @@ const Net = (() => {
     const host = screen === 'host', names = host ? room.seats.map((s, i) => ({ name: s.name, on: !i || room.net?.online(s.token) })) : guest?.names;
     if (!names) return `<div class="lobby"><h1>${guest?.net === 'missing' ? '部屋が見つかりません' : 'つないでいます…'}</h1>${guest?.net === 'missing' ? '<p>番号をたしかめてください。見つかりしだい、自動でつながります。</p>' : ''}${btn('leave', 'やめる')}</div>`;
     const code = host ? room.code : guest.code, n = names.length, ok = n >= Game.MIN;
-    return `<div class="lobby"><p>部屋の番号</p><p class="code">${esc(code)}</p>${host ? `<div class="run"><input id="url" readonly value="${esc(roomUrl(code))}" aria-label="招待リンク">${btn('copy', 'リンクをコピー')}</div>` : ''}<h2>集まった人 ${n}</h2><ul class="reveal">${names.map((x, i) => `<li><b>${esc(x.name)}</b><span>${x.on ? '' : '通信が切れています'}</span>${host && i ? btn('kick', '外す', 'mini', `data-v="${i}"`) : ''}</li>`).join('')}</ul>${host ? `<h2>設定</h2><div class="opts">${[['shift', 'シフトの長さ', [4, 6, 8, 10]], ['meet', '会議の長さ', [3, 4, 6, 8]]].map(([k, l, o]) => `<fieldset><legend>${l}</legend>${o.map(m => btn('set', m + '分', 'mini', `data-v="${k}.${m}" aria-pressed="${conf[k] === m}"`)).join('')}</fieldset>`).join('')}<fieldset><legend>全員にまちがえやすい所のヒント</legend>${[[true, '出す'], [false, '出さない']].map(([x, l]) => btn('hint', l, 'mini', `data-v="${x}" aria-pressed="${conf.hint === x}"`)).join('')}</fieldset></div>${ok ? `<p>オオカミは${Game.wolvesFor(n)}人です。3シフトで約${3 * (conf.shift + conf.meet + 1)}分かかります。</p>` : `<p>あと${Game.MIN - n}人で始められます。</p>`}${btn('begin', '始める', 'main', ok ? '' : 'disabled')}${btn('close', '部屋をとじる')}<p class="tip">あなたのPCがゲームの親になります。終わるまで、このページをとじないでください。</p>` : `<p>部屋を作った人が始めるまで、待ってください。</p>${btn('leave', '部屋を出る')}`}</div>`;
+    return `<div class="lobby"><p>部屋の番号</p><p class="code">${esc(code)}</p>${host ? `<div class="run"><input id="url" readonly value="${esc(roomUrl(code))}" aria-label="招待リンク">${btn('copy', 'リンクをコピー')}</div>` : ''}<h2>集まった人 ${n}</h2><ul class="reveal">${names.map((x, i) => `<li><b>${esc(x.name)}</b><span>${x.on ? '' : '通信が切れています'}</span>${host && i ? btn('kick', '外す', 'mini', `data-v="${i}"`) : ''}</li>`).join('')}</ul>${host ? `<h2>設定</h2><div class="opts">${[['shift', 'シフトの長さ', [4, 6, 8, 10]], ['meet', '会議の長さ', [3, 4, 6, 8]]].map(([k, l, o]) => `<fieldset><legend>${l}</legend>${o.map(m => btn('set', m + '分', 'mini', `data-v="${k}.${m}" aria-pressed="${conf[k] === m}"`)).join('')}</fieldset>`).join('')}<fieldset><legend>作業のむずかしさ</legend>${LEVEL.map(([x, l]) => btn('level', l, 'mini', `data-v="${x}" aria-pressed="${conf.level === x}"`)).join('')}</fieldset><p class="tip">${LEVEL.find(x => x[0] === conf.level)[2]}</p></div>${ok ? `<p>オオカミは${Game.wolvesFor(n)}人です。3シフトで約${3 * (conf.shift + conf.meet + 1)}分かかります。</p>` : `<p>あと${Game.MIN - n}人で始められます。</p>`}${btn('begin', '始める', 'main', ok ? '' : 'disabled')}${btn('close', '部屋をとじる')}<p class="tip">あなたのPCがゲームの親になります。終わるまで、このページをとじないでください。</p>` : `<p>部屋を作った人が始めるまで、待ってください。</p>${btn('leave', '部屋を出る')}`}</div>`;
   }
   function brief(v) {
     const r = ROLES[v.role], mine = Object.keys(v.owner).filter(d => v.owner[d] === v.me);
-    return `<div class="sheet ${r.team}"><p>あなたの役は</p><h1>${r.name}</h1><p>${say(r.text)}</p>${v.mates.length ? `<p>仲間のオオカミは <b>${v.mates.map(who).join('、')}</b> です。</p>` : ''}<h2>あなたの担当</h2><ul>${mine.map(d => `<li><b>${dname(d)}</b> ${N.DEV[d].kind}。${say(N.DEV[d].job)}</li>`).join('')}</ul>${v.isReady ? '<p class="tip">ほかの人を待っています。</p>' : btn('ready', '分かった。始める', 'main')}</div>`;
+    return `<div class="sheet ${r.team}"><p>あなたの役は</p><h1>${r.name}</h1><p>${say(r.text)}</p>${v.mates.length ? `<p>仲間のオオカミは <b>${v.mates.map(who).join('、')}</b> です。</p>` : ''}<h2>あなたの担当</h2><ul>${mine.map(d => `<li><b>${dname(d)}</b> ${say(N.DEV[d].job)}</li>`).join('')}</ul>${v.isReady ? '<p class="tip">ほかの人を待っています。</p>' : btn('ready', '分かった。始める', 'main')}</div>`;
   }
 
   // ---- 描く ----
@@ -795,10 +916,10 @@ const Net = (() => {
     const st = screen === 'host' ? room?.state : screen === 'guest' && (V || guest?.names) ? guest.net : 'open';
     $('net').hidden = !st || st === 'open';
     if (!v) { put('gate', gate()); return; }
-    const key = v.phase + v.shift; if (key !== prev) { prev = key; voteSel = null; if (v.phase === 'shift') { diag.res = null; dev = dev && v.owner[dev] === v.me ? dev : Object.keys(v.owner).find(d => v.owner[d] === v.me) || null; } if (v.phase === 'meet') { talk = {}; side = 'log'; } $('work').scrollTop = 0; if (v.phase !== 'brief') beep('bell'); }
+    const key = v.phase + v.shift; if (key !== prev) { prev = key; voteSel = null; if (v.phase === 'shift') { diag.res = null; dev = dev && v.owner[dev] === v.me ? dev : Object.keys(v.owner).find(d => v.owner[d] === v.me) || null; } if (v.phase === 'meet') { talk = {}; side = 'log'; const e = v.log.find(e => e.by === v.me && !e.roll && v.inc.some(x => x.cause === e.id && x.shift === v.shift)); if (e) talk.what = `#${e.id} ${N.DEV[e.dev].nick}：${e.diff.map(([k, a, b]) => k + (a ? `「${a}」` : '') + (a && b ? '→' : '') + (b ? `「${b}」` : '')).join('、')}`.slice(0, 160); } $('work').scrollTop = 0; if (v.phase !== 'brief') beep('bell'); }
     $('phase').textContent = v.phase === 'shift' ? `シフト ${v.shift}/${v.shifts}` : PH[v.phase];
     $('snd').textContent = conf.sound ? '音あり' : '音なし';
-    put('left', monitors(v)); put('map', v.phase === 'shift' ? map(v) : ''); put('work', work(v)); if (v.phase === 'shift' && dev) preview();
+    put('alarm', alarm(v)); document.body.classList.toggle('red', !!worst(v)[0] && worst(v)[0].x.lv === 3); put('left', monitors(v)); put('map', v.phase === 'shift' ? map(v) : ''); put('work', work(v)); if (v.phase === 'shift' && dev) preview();
     put('side', { log: logs, ledger, words }[side](v)); document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === side));
     put('chat', chats(v)); put('sheet', v.phase === 'brief' ? brief(v) : ''); clockUi();
   }
@@ -806,15 +927,29 @@ const Net = (() => {
     if (!V) return; $('left-time').textContent = V.phase === 'end' ? '' : mmss(clk.left / 1000); $('time-l').hidden = V.phase === 'end';
     const t = Math.max(0, clk.trust); $('trust').textContent = Math.ceil(t); $('bar').style.width = t + '%'; $('bar').className = t < 30 ? 'low' : '';
     document.querySelectorAll('[data-since]').forEach(e => { if (e.dataset.since !== '') e.textContent = +e.dataset.sh === V.shift ? mmss(clk.clock - e.dataset.since) : '前から'; });
-    $('maint').hidden = !(V.phase === 'shift' && clk.clock < V.maint);
+    $('maint').hidden = !(V.phase === 'shift' && clk.clock < V.maint); pulse();
+  }
+  // 1秒ごと：期限、のこり時間、警報の音
+  let beat = 0, calls = 0;
+  function pulse() {
+    const v = V; if (!v) return; const sh = v.phase === 'shift', left = clk.left / 1000;
+    document.querySelectorAll('[data-due]').forEach(e => { const d = e.dataset.due - clk.clock; e.textContent = d > 0 ? `期限まで ${mmss(d)}` : '期限切れ'; e.className = 'due' + (d < 30 ? ' hot' : ''); });
+    const r = $('rush-t'); if (r && v.rush) r.textContent = mmss(v.rush.to - clk.clock);
+    document.body.classList.toggle('last', sh && left <= 60); document.body.classList.toggle('low', sh && clk.trust < 30);
+    const s = Math.floor(clk.clock); if (!sh || s === beat) return; beat = s; const w = worst(v)[0];
+    if (w && w.x.lv === 3 && s % (clk.trust < 30 ? 2 : 4) === 0) beep('pulse'); else if (left <= 10 && left > 0) beep('tick');
+    const n = v.chat.filter(c => c.by < 0 && /^【(受付|部長|社長|予告|混雑)】/.test(c.text)).length; if (n > calls) beep('call'); calls = n;
   }
   let clk = { left: 0, trust: 100, clock: 0 }, lastBad = 0;
   function show(v) {
     const bad = N.CHECK.filter(x => !v.check[x.id] && x.lv > 1).length; if (V && v.phase === 'shift' && bad > lastBad) beep('alarm'); if (V && v.phase === 'shift' && !bad && lastBad) beep('ok'); lastBad = bad;
+    if (V && v.log.length !== V.log.length) diag.res = null; // 設定が変わったら、前のテスト結果は古い
     V = v; clk.trust = v.trust; clk.clock = v.clock; render();
   }
   const norm = (d, ch) => { const o = {}; for (const [k, x] of Object.entries(ch)) if (JSON.stringify(x) !== JSON.stringify(V.cfg[d][k])) o[k] = x; return o; };
   function preview() { const b = document.querySelector('[data-a=commit]'); if (!b) return; const n = Object.keys(norm(dev, draft[dev] || {})).length; b.disabled = !n; const r = document.querySelector('[data-a=reset]'); if (r) r.disabled = !n; }
+
+  function reads() { if (!easy(V)) return; for (const f of N.DEV[dev].fields) { const e = $('rd-' + f.k); if (e) e.textContent = mean(V, f); } cur(V, dev, 'rules')?.forEach?.((r, i) => { const e = $('rr-' + i); if (e) e.textContent = rmean(V, r); }); }
 
   // ---- 操作を親にわたす ----
   function perform(g, i, a) {
@@ -824,7 +959,7 @@ const Net = (() => {
       return { err: x ? x() || null : null, k: a.k };
     } catch { return { err: 'うまくいきませんでした' }; }
   }
-  function reply(r) { if (!r) return; if ('diag' in r) { diag.res = r.diag; render(); } else if (r.err) toast(r.err); else if (r.k === 'commit') { toast('反映しました。監視に変化がないか見てください。', false); } else if (r.k === 'back') toast('ひとつ前の設定にもどしました。', false); }
+  function reply(r) { if (!r) return; if ('diag' in r) { diag.res = r.diag; render(); if (diag.go) { diag.go = false; document.querySelector('.test')?.scrollIntoView({ block: 'nearest' }); } } else if (r.err) toast(r.err); else if (r.k === 'commit') { toast('反映しました。監視に変化がないか見てください。', false); } else if (r.k === 'back') toast('ひとつ前の設定にもどしました。', false); }
   let solo = null;
   function send(a) {
     if (guest) { guest.link.send({ t: 'act', a }); return; }
@@ -875,14 +1010,14 @@ const Net = (() => {
     dev(v) { dev = v; }, said(v) { send({ k: 'said', id: +v }); }, ready() { send({ k: 'ready', on: !V.isReady }); },
     commit() { const ch = norm(dev, draft[dev] || {}); if (!Object.keys(ch).length) return; const d = dev; draft[d] = {}; send({ k: 'commit', dev: d, ch }); }, back() { draft[dev] = {}; send({ k: 'back', dev }); }, reset() { draft[dev] = {}; $('work')._h = ''; },
     up(v) { rules(a => { [a[v - 1], a[v]] = [a[v], a[v - 1]]; }); }, dn(v) { v = +v; rules(a => { [a[v + 1], a[v]] = [a[v], a[v + 1]]; }); }, rm(v) { rules(a => a.splice(v, 1)); }, addrule() { rules(a => a.push({ act: 'deny', src: '', dst: 'any', svc: 'any' })); },
-    diag() { send({ k: 'diag', from: diag.from, to: diag.to }); }, side(v) { side = v; }, probe(v) { send({ k: 'probe', id: +v }); }, explain() { send({ k: 'explain', f: { ...talk } }); },
+    diag() { send({ k: 'diag', from: diag.from, to: diag.to }); }, side(v) { side = v; seeing = ''; }, probe(v) { send({ k: 'probe', id: +v }); }, explain() { send({ k: 'explain', f: { ...talk } }); },
     pick(v) { voteSel = +v; }, vote() { if (voteSel !== null) send({ k: 'vote', to: voteSel }); }, snd() { conf.sound = !conf.sound; saveConf(); },
     make() { if (!needName() && !needNet()) { note = ''; openRoom(); } },
     join() { const c = codeIn.replace(/[０-９]/g, d => '０１２３４５６７８９'.indexOf(d)).trim(); if (needName() || needNet()) return; if (!/^\d{5}$/.test(c)) { note = '部屋の番号は、数字5けたです。'; return; } note = ''; enter(c, rid(), conf.name); },
     rehost() { openRoom(store.get('room')); }, rejoin() { const g = store.get('guest'); enter(g.code, g.token, g.name); },
-    solo() { solo = Game.create([conf.name.trim() || 'あなた'], { shift: 10 }); draft = {}; at = 0; prev = ''; screen = 'solo'; sync(); }, quit() { solo = null; V = null; screen = 'home'; },
-    set(v) { const [k, m] = v.split('.'); conf[k] = +m; saveConf(); }, hint(v) { conf.hint = v === 'true'; saveConf(); },
-    begin() { if (room.seats.length < Game.MIN) return; draft = {}; at = 0; prev = ''; room.G = Game.create(room.seats.map(s => s.name), { shift: conf.shift, meet: conf.meet, hint: conf.hint }); sync(); }, relobby() { room.G = null; sync(); },
+    solo() { solo = Game.create([conf.name.trim() || 'あなた'], { shift: 10, level: 'easy' }); draft = {}; at = 0; prev = ''; screen = 'solo'; sync(); }, quit() { solo = null; V = null; screen = 'home'; },
+    set(v) { const [k, m] = v.split('.'); conf[k] = +m; saveConf(); }, level(v) { conf.level = v; saveConf(); }, see(v) { side = 'ledger'; seeing = v; setTimeout(() => { const e = $('seeing'); if (e) $('side').scrollTop = e.offsetTop - $('side').offsetTop - 8; }); }, hunt(v) { [diag.from, diag.to] = v.split('.'); diag.go = true; send({ k: 'diag', from: diag.from, to: diag.to }); },
+    begin() { if (room.seats.length < Game.MIN) return; draft = {}; at = 0; prev = ''; room.G = Game.create(room.seats.map(s => s.name), { shift: conf.shift, meet: conf.meet, level: conf.level }); sync(); }, relobby() { room.G = null; sync(); },
     kick(v) { const s = room.seats[+v]; if (s && +v) { room.seats.splice(+v, 1); room.net.kick(s.token); sync(); } },
     close() { room.net.close(); room = null; V = null; store.set('room', null); screen = 'home'; }, leave() { guest?.link.send({ t: 'bye' }); const l = guest?.link; setTimeout(() => l?.close(), 300); guest = null; V = null; store.set('guest', null); screen = 'home'; },
     copy() { navigator.clipboard?.writeText(roomUrl(room.code)).then(() => toast('コピーしました。みんなに送ってください。', false), () => { $('url').select(); }); },
@@ -894,8 +1029,8 @@ const Net = (() => {
     const t = e.target;
     if (t.id === 'name') { conf.name = t.value; saveConf(); } if (t.id === 'code') codeIn = t.value; if (t.id === 'dg-from') { diag.from = t.value; diag.res = null; } if (t.id === 'dg-to') { diag.to = t.value; diag.res = null; }
     if (t.dataset.t) talk[t.dataset.t] = t.value;
-    if (t.dataset.k) { (draft[dev] = draft[dev] || {})[t.dataset.k] = t.value; preview(); }
-    if (t.dataset.r) { const [i, k] = t.dataset.r.split('.'); rules(a => { a[i][k] = t.value; }); preview(); }
+    if (t.dataset.k) { (draft[dev] = draft[dev] || {})[t.dataset.k] = t.value; preview(); reads(); }
+    if (t.dataset.r) { const [i, k] = t.dataset.r.split('.'); rules(a => { a[i][k] = t.value; }); preview(); reads(); }
   });
   document.addEventListener('compositionstart', e => { if (e.target.id !== 'say') composing = true; });
   document.addEventListener('compositionend', () => { composing = false; if (late) { late = false; setTimeout(render); } });
